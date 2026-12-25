@@ -40,7 +40,15 @@ Observe o corte inicial. Inverta a leitura de 45 no treino e compare os erros de
 
 Inverta a resposta associada a quarenta e cinco. Escreva o corte anterior ao lado do novo. Pergunte quais casos da validação mudaram de classe e se o leitor tinha uma justificativa para a troca.
 
+Registre a rodada inicial, altere só a resposta do indicador 45 e registre novamente. Descreva em voz alta qual linha da validação muda de previsão. Antes de abrir o teste, escreva qual versão adotaria e o motivo. Discuta se um indicador de nitidez basta quando o campo está cortado.
+
 ## 80–110 min
+
+Um exemplo com indicador 45 foi reavaliado. O novo leitor acredita que a imagem é suficiente para uma tarefa simples, enquanto o primeiro usou uma tarefa mais exigente. A equipe está diante de uma leitura equivocada ou de duas definições diferentes do objetivo?
+
+O profissional documenta o motivo de uma revisão. A Computação compara versões com o mesmo conjunto de validação e identifica as linhas afetadas. A equipe conserva o teste fechado até completar a escolha e registra qualquer uso anterior dos resultados.
+
+[Resultado esperado] O corte inicial é 46, com um erro em seis na validação. A inversão em 45 leva o corte a 36 e inclui indevidamente o indicador 40. Agora há dois erros. Na versão inicial, o teste erra 44 e 66. Esses números dependem dos exemplos inventados.
 
 [Discuta em grupo. Leia as alternativas antes de revelar a explicação.]
 

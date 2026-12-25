@@ -40,7 +40,15 @@ Anote os seis casos antes de revelar o segundo leitor simulado. Compare as respo
 
 Revele o segundo leitor somente depois das seis respostas. Escolha S03 e pergunte se o problema está na anatomia ou na informação disponível no recorte. Peça uma revisão da regra em uma frase.
 
+Cada participante responde sozinho. Compare primeiro a diferença entre “não” e “não avaliável”. Só depois discuta o toque de bordas. Se o grupo mudar a instrução, entregue a regra revisada a alguém que ainda não participou da conversa e peça outra leitura.
+
 ## 80–110 min
+
+Um terceiro leitor discorda dos dois primeiros. Ele vê uma linha que os outros consideraram encoberta. O grupo deve votar, revisar o critério ou registrar que o exemplo não permite uma conclusão? Defina uma situação em que uma decisão por maioria esconderia o problema.
+
+A Odontologia mantém o manual e registra a arbitragem. A Computação conserva leitura, versão e justificativa em campos separados. A equipe deve conseguir reconstituir as respostas que existiam antes do consenso.
+
+[Resultado esperado] Aplicando a regra desta oficina, a sequência é sim, não, não avaliável, revisão, não avaliável, sim. O leitor simulado diverge em S03 e S04. Há quatro acordos em seis, ou 66,7%. Concordar com o leitor simulado não é o objetivo da atividade.
 
 [Discuta em grupo. Leia as alternativas antes de revelar a explicação.]
 

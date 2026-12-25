@@ -40,7 +40,15 @@ Localize as pessoas repetidas entre conjuntos. Redistribua as linhas até elimin
 
 Deixe a turma corrigir as linhas antes de mostrar a sugestão. Peça que escondam mentalmente o dente e observem apenas o código do aparelho. Ainda é possível antecipar a classe?
 
+A primeira dupla separa as linhas por arquivo. A segunda procura a mesma pessoa em mais de uma coluna e inspeciona os aparelhos. Troquem apenas um código de pessoa por vez e anotem a primeira divisão que respeita os grupos. Discutam se ela permite avaliar o efeito do sensor.
+
 ## 80–110 min
+
+O serviço entrega 50 panorâmicas de 40 pessoas. Cada imagem gera um lado direito, um esquerdo e uma cópia comprimida de cada lado. Quantas linhas aparecem na planilha? Se a pergunta for sobre pacientes, qual número deve permanecer no resumo? E se dois exames da mesma pessoa tiverem sido feitos em dias diferentes?
+
+A Radiologia descreve a origem, a população e os critérios de seleção. A Computação devolve contagens de pessoas, exames e regiões por conjunto, além da tabela entre sensor e rótulo. O grupo só prossegue quando identifica quem pode acessar cada versão.
+
+[Resultado esperado] Na situação discutida há 200 derivados de 50 exames e 40 pessoas. No laboratório, P01 e P03 vazam na partida. Uma divisão possível é P01 e P02 no treino, P03 e P04 na validação e P05 e P06 no teste. Ainda falta cruzar aparelho e classe.
 
 [Discuta em grupo. Leia as alternativas antes de revelar a explicação.]
 

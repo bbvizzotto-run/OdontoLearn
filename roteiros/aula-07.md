@@ -40,7 +40,15 @@ No aparelho A, use o limiar intermediário e altere a frequência de 10% para 1%
 
 Percorra a tabela começando pelos positivos da referência. Depois percorra a linha dos alertas. Pergunte por que a sensibilidade e o valor preditivo positivo usam denominadores diferentes.
 
+Uma dupla representa a fila de revisão. A outra, a equipe que investiga omissões. Cada uma escolhe um cenário e apresenta a opção usando contagens. Depois simulem uma população com 1% de positivos e expliquem por que a mesma taxa de falsos positivos passou a pesar mais nos alertas.
+
 ## 80–110 min
+
+O serviço tem capacidade de revisar 150 alertas por mil exames. Em uma população com 10% de positivos, o limiar intermediário do aparelho A produz 180 alertas. Discuta o que se perde ao aumentar o limiar e quais outras decisões de organização seriam possíveis.
+
+A Odontologia define o que exige revisão e quem acompanha as omissões. A Computação relata as quatro contagens por cenário e explica os denominadores. A decisão final exige avaliar o fluxo do serviço e o desempenho em dados independentes.
+
+[Resultado esperado] No aparelho A com 10% e corte intermediário há 90 VP, 90 FP, 10 FN e 810 VN. No corte alto há 70 VP, zero FP, 30 FN e 900 VN. Com 1% e corte intermediário há 9 VP, 99 FP, 1 FN e 891 VN. Taxas perfeitas são apenas hipóteses da simulação.
 
 [Discuta em grupo. Leia as alternativas antes de revelar a explicação.]
 

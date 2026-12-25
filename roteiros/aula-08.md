@@ -40,7 +40,15 @@ Preencha a ficha com uma situação fictícia ou carregue o exemplo S03. Exporte
 
 Voltem ao caso S03. Quem pode dizer se o contexto basta? Quem pode localizar o arquivo de origem? Quem tem autoridade para interromper uma etapa se a resposta não for confiável?
 
+Preencham uma primeira versão sem consultar o exemplo. Exportem a ficha e enviem pelo canal institucional para a dupla revisora. Ela aplica a regra a S03 e S04 e devolve as dúvidas. Só então comparem com o exemplo, preservem a primeira versão e escrevam a segunda.
+
 ## 80–110 min
+
+O serviço devolve a ficha dizendo que “revisar a imagem” não explica o que fazer. Transforme a frase em uma ação verificável. Quem recupera a versão de origem? Quem confirma que o contexto agora é suficiente? O que o sistema deve devolver se a falha persistir?
+
+O serviço avalia se a ficha ajuda no trabalho. A equipe de desenvolvimento demonstra uma correção reproduzível. Quem coordena registra os responsáveis e o prazo de revisão. Cada participante apresenta individualmente uma limitação que ainda exige evidência.
+
+[Resultado esperado] Uma entrega aceitável separa dado ausente de resposta negativa, registra a mudança da regra, nomeia papéis e estabelece uma condição de interrupção. Não há uma ficha única. Um bom teste é obter de outro grupo a mesma decisão para um caso que não aparece entre os exemplos do manual.
 
 [Discuta em grupo. Leia as alternativas antes de revelar a explicação.]
 

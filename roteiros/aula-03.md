@@ -40,7 +40,15 @@ Deixe a janela em 128 e 256. Reduza a largura da imagem de 480 para 120 pixels. 
 
 Altere apenas a largura da janela. Restaure o valor e reduza a resolução. Pergunte se aumentar a janela agora recupera os traços. Compare o tamanho do JPEG sem mudar a resolução.
 
+Uma pessoa controla a janela e outra anota o contraste local antes de revelar o tamanho do arquivo. Na segunda rodada troquem de operador. Quem usa leitor de tela pode comparar os valores registrados e indicar em que etapa o contraste entre traços vizinhos mais diminuiu.
+
 ## 80–110 min
+
+A equipe recebe uma cópia de 120 pixels de largura e precisa saber se a compressão ou a reamostragem apagou um traço fino. Compare primeiro duas cópias de 480 pixels em qualidades diferentes e depois duas de dimensões diferentes na mesma qualidade. Explique quais condições devem ficar fixas.
+
+A Radiologia define antes da comparação quais detalhes interessam. A Computação fornece o histórico de conversão e um par de versões alinhadas. Ambas documentam se o resultado vale para aquela tarefa e quais perguntas permaneceram abertas.
+
+[Resultado esperado] Com centro 128 e largura 256 a janela didática preserva os tons de origem. A diferença residual em 480 pixels vem da codificação JPEG. Ao reduzir para 120, traços alternados de um pixel tendem a se misturar. O tamanho em bytes depende do navegador. Evite exigir um valor exato.
 
 [Discuta em grupo. Leia as alternativas antes de revelar a explicação.]
 

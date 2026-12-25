@@ -40,7 +40,15 @@ Troque o descritor de visibilidade mantendo o restante fixo. Depois mude a taref
 
 Mostre o efeito de ocultar o canal. Pergunte quem escreveu a condição de revisão. Depois peça que uma dupla defenda por que um retângulo seria insuficiente para medir o contorno.
 
+Uma dupla descreve apenas o que vê no esquema. Outra escolhe a forma da saída sem ouvir o nome da tarefa. Troquem os papéis. Se alguém pedir uma máscara para responder “o campo está completo?”, pergunte se a máscara é o produto necessário ou uma etapa intermediária.
+
 ## 80–110 min
+
+A equipe solicita “uma IA para lesões”. Antes de aceitar, compare dois pedidos. O primeiro é recuperar uma lista de hipóteses com base em descritores escolhidos por um especialista. O segundo é localizar uma alteração em uma imagem ainda não anotada. Em qual deles a entrada já contém julgamento de um leitor? Quem poderia produzir a referência do segundo?
+
+A Odontologia valida o significado da pergunta e os casos sem resposta. A Computação devolve uma amostra de entrada e saída. As duas áreas aceitam a tarefa quando conseguem apontar uma situação em que a ferramenta precisa se abster.
+
+[Resultado esperado] A visibilidade depende de o recorte preservar o campo. Deslocar a faixa altera a relação projetada, sem recuperar uma região excluída. Uma caixa não informa os pixels do canal. O OpenDDR é a motivação pedagógica, e o exercício é uma regra criada para esta aula.
 
 [Discuta em grupo. Leia as alternativas antes de revelar a explicação.]
 

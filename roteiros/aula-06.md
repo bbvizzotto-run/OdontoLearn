@@ -40,7 +40,15 @@ Alterne os filtros e acompanhe a soma no bloco 3 × 3. Depois mova uma falha de 
 
 Agora olhem as duas faixas. Vou mover a falha sem mudar seu tamanho. Peçam a um colega para informar apenas o Dice e a outro para descrever a continuidade. Quem conseguiu localizar o problema?
 
+Faça o cálculo do filtro à mão. Use apenas os três pixels da direita e os três da esquerda. Depois compare o valor calculado ao painel. Com quatro colunas omitidas, mova o defeito entre a ponta e o centro. Desenhe a interrupção com palavras para um colega que não vê a tela.
+
 ## 80–110 min
+
+Um método segmenta a maior parte do trajeto, mas omite a região central. Outro encurta uma extremidade pelo mesmo número de pixels. Imagine duas tarefas, medir área total e verificar continuidade. A mesma regra de avaliação é suficiente para as duas?
+
+A equipe clínica indica o trecho em que a falha teria maior consequência. A Computação retorna as máscaras, o Dice e uma medida complementar, como o número de componentes conectados. O grupo decide se a medida reflete a pergunta original.
+
+[Resultado esperado] O filtro vertical soma 180, 185 e 190 e subtrai 20, 30 e 40. A resposta é 465. Com quatro colunas omitidas sobram 80 de 100 pixels. O Dice é 160 sobre 180, cerca de 0,889. A falha central cria dois componentes.
 
 [Discuta em grupo. Leia as alternativas antes de revelar a explicação.]
 
