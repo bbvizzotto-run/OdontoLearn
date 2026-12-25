@@ -1,0 +1,175 @@
+Do raciocínio clínico à IA
+Quem escolhe o que a máquina deve responder?
+Regras e tarefas
+Imagine que uma equipe peça um programa para “avaliar terceiros molares”. A Computação poderia entregar um sistema que localiza o dente, enquanto a Radiologia esperava saber se o recorte permite avaliar a projeção das raízes em relação ao canal. Os dois trabalhos começam com imagens parecidas e terminam em respostas diferentes.
+O que significa aprender?
+Inteligência artificial é um campo amplo que inclui sistemas baseados em conhecimento e métodos que aprendem padrões. Em uma regra explícita, alguém escreve a condição e a consequência. Em aprendizado de máquina, ou machine learning, uma família de funções é escolhida e parâmetros são ajustados a partir de exemplos. Aprendizado profundo é uma parte desse campo que usa redes com várias camadas para aprender representações.
+Se a equipe fixa que todo recorte incompleto deve voltar para revisão, escreveu uma regra. Se mostra exemplos de recortes aceitáveis e inadequados para que um algoritmo aprenda a distingui-los, realizou aprendizado supervisionado. O exemplo acompanhado de uma resposta é chamado de exemplo rotulado. A decisão sobre o que conta como aceitável continua nas mãos de quem definiu a tarefa.
+Uma imagem, três perguntas
+A classificação responde por uma unidade, por exemplo, se a região é avaliável. A detecção indica onde estão os objetos, frequentemente por retângulos. A segmentação atribui uma categoria a cada pixel para representar a extensão de uma estrutura. Uma caixa pode conter muito fundo. Uma máscara pode delimitar o canal e ainda assim não responder se o exame é suficiente para determinada finalidade.
+Na experiência educacional do OpenDDR, descrever achados é uma forma de discutir hipóteses diferenciais. A simulação desta aula usa uma regra inventada sobre visibilidade. Ela permite seguir a origem de uma resposta, sem reproduzir o motor do OpenDDR. Uma hipótese sugerida por software não serve sozinha como diagnóstico confirmado ou como rótulo de referência.
+Como perguntar ao especialista
+Comece com um verbo e uma unidade. “Classificar cada recorte de terceiro molar quanto à possibilidade de avaliar a sobreposição aparente na projeção.” Agora pergunte o que torna a resposta impossível. Se uma borda importante ficou fora do quadro, há motivo para pedir revisão do recorte. A ausência de informação não sustenta uma resposta negativa.
+Uma revisão de 16 estudos de leitura assistida encontrou diferenças entre tarefas. Em uma delas, a acurácia aumentou enquanto a sensibilidade diminuiu. Pergunte qual desempenho interessa ao serviço e com quem o sistema será comparado. Guarde essa questão para a aula 7.
+Troque o descritor de visibilidade mantendo o restante fixo. Depois mude a tarefa e explique por que a anotação necessária mudou.
+Redija uma frase com usuário, tarefa, unidade e resultado esperado. Inclua uma situação que exige revisão. Peça que um colega descreva, sem ajuda, qual arquivo ele devolveria.
+A equipe quer desenhar o trajeto visível do canal, pixel por pixel. Que saída solicitar?|Uma classe por exame|Uma máscara de segmentação|Um retângulo por dente|1|Uma máscara dá a posição dos pixels. Uma caixa delimita uma área e uma classe resume uma unidade inteira.
+Se o algoritmo recebe a regra pronta, o que ele aprendeu com exemplos?|Nenhum parâmetro nessa regra|O diagnóstico de cada imagem|Uma rede neural|0|Executar uma condição programada é diferente de estimar seus parâmetros com dados.
+Abram a aula sem olhar as opções. Imaginem que eu acabei de pedir para vocês avaliarem uma panorâmica. Qual pergunta cada um achou que precisava responder? Vou anotar três verbos e pedir que alguém desenhe a saída esperada.
+Mostre o efeito de ocultar o canal. Pergunte quem escreveu a condição de revisão. Depois peça que uma dupla defenda por que um retângulo seria insuficiente para medir o contorno.
+Terminamos com uma especificação curta. Se outra pessoa entender algo diferente ao ler a frase, ela encontrou uma ambiguidade útil. Na próxima aula vamos descobrir quantos exemplos independentes realmente temos.
+od,who
+%%
+De um exame a um conjunto de dados
+Seis arquivos representam seis pessoas?
+Auditoria da amostra
+Uma panorâmica originou dois recortes e uma cópia comprimida. Se os três arquivos forem sorteados separadamente, o algoritmo poderá encontrar no teste parte do exame que já viu no treino. Um resultado alto pode refletir reconhecimento de particularidades daquele indivíduo.
+A unidade de análise
+Diferencie pessoa, exame, imagem e região de interesse. Uma pessoa pode realizar mais de um exame. Um exame pode produzir várias imagens. Uma imagem pode gerar recortes por lado ou dente. O identificador de grupo mantém essas relações sem exigir o nome do paciente na planilha de trabalho. Um código reversível ainda pode corresponder a dado pessoal.
+Uma linha por recorte pode servir para treinar, enquanto a separação entre conjuntos ocorre por pessoa. Decida também qual será o denominador do resultado. Acertar nove de dez recortes não indica quantas pessoas tiveram todos os seus recortes corretos. Para avaliar a transferência de um serviço para outro, planeje uma amostra independente do segundo serviço.
+O que acompanha os pixels
+DICOM é um padrão para representar e intercambiar imagens e informações relacionadas. Pode reunir dados de aquisição, dimensões e informações pessoais. Uma exportação PNG pode preservar os pixels exportados sem conservar todos os valores, atributos e ajustes do arquivo de origem. A extensão do nome não informa sozinha como o arquivo foi preparado.
+Antes de qualquer fluxo real, os responsáveis devem avaliar finalidade, autorização, base legal, acesso, guarda e descarte. Identificadores podem aparecer no nome, em campos privados ou gravados nos pixels. Apagar o nome do arquivo é insuficiente. Nesta formação, use somente as linhas fictícias fornecidas e nunca envie exames a repositórios públicos, chats ou ferramentas abertas.
+Separar antes de transformar
+Treino ajusta o modelo. Validação orienta escolhas. Teste estima o desempenho da versão escolhida em exemplos preservados. Atribua cada pessoa a um único conjunto antes de criar novas versões. Se usar uma média global para normalizar intensidades, estime-a apenas no treino e aplique o valor fixado aos demais conjuntos.
+Procure ainda um atalho. Se todas as imagens positivas vierem do aparelho A e as negativas do B, a marca do sensor pode parecer informativa. Solicite exemplos de ambas as classes nos dois aparelhos. Registre o período de coleta, as exclusões e a população que ficou de fora. Uma divisão sem vazamento não elimina esse viés.
+Localize as pessoas repetidas entre conjuntos. Redistribua as linhas até eliminar o vazamento sem esvaziar nenhum conjunto. Procure um segundo problema na composição da amostra.
+Entregue a divisão corrigida, o número de pessoas e o de imagens. Explique por que ter um aparelho exclusivo para cada classe impede interpretar bem o teste.
+Onde deve ficar uma nova cópia do exame de P01, que pertence ao treino?|No teste para avaliar compressão|Na validação por ter outro nome|No mesmo conjunto de P01|2|A transformação não cria um indivíduo independente. Testar compressão exige exemplos reservados para esse fim.
+Apagar o nome do arquivo DICOM elimina todo o risco de identificação?|Sim, se for uma cópia|Não, é preciso revisar atributos e pixels|Sim, basta mudar a extensão|1|Dados identificáveis podem estar nos próprios pixels e em vários atributos, inclusive privados.
+Vou desenhar uma árvore. Na raiz há uma pessoa, depois dois exames, depois os recortes. Contem os arquivos. Agora contem as pessoas. Qual desses números aparece no resumo do trabalho?
+Deixe a turma corrigir as linhas antes de mostrar a sugestão. Peça que escondam mentalmente o dente e observem apenas o código do aparelho. Ainda é possível antecipar a classe?
+Se sim, existe um atalho. Ninguém garante que o algoritmo o usou, mas o desenho permite que ele o faça. Vamos levar para a próxima aula uma imagem e o histórico das transformações que ela sofreu.
+claim,dic,lg
+%%
+O que muda quando tratamos uma imagem?
+A linha sumiu na aquisição ou na cópia?
+Bancada de imagem
+Uma colega enxerga uma linha fina no arquivo de origem. Na cópia recebida pela equipe de desenvolvimento, a linha parece interrompida. Antes de discutir a anatomia, precisamos reproduzir a transformação e localizar o passo em que as versões se afastaram.
+Da matriz à tela
+Uma imagem em tons de cinza pode ser vista como uma matriz de números. Em oito bits sem sinal, há 256 códigos, de 0 a 255. A imagem de origem pode ter mais níveis. Dimensões em pixels descrevem quantas amostras foram armazenadas. Para transformar uma distância em pixels em medida física, é preciso conhecer escala, geometria e condições de aquisição pertinentes.
+A janela define quais intensidades vão ocupar a faixa exibida. Seu centro desloca essa faixa e a largura controla o intervalo. Uma janela estreita amplia diferenças dentro dela e pode tornar dois valores fora dela igualmente brancos ou pretos. Mudar a visualização preservando a matriz de origem é diferente de exportar definitivamente a tela ajustada.
+Recorte, resolução e compressão
+Um recorte pode retirar contexto sem modificar os pixels mantidos. Reduzir 480 colunas para 120 reúne informação de várias amostras. Ampliar novamente não restaura detalhes perdidos. O JPEG convencional com perdas altera a representação e pode introduzir artefatos de bloco. A qualidade escolhida no navegador não equivale a uma razão de compressão fixa.
+O laboratório usa um padrão com traços e pares de linhas, sem anatomia real. Primeiro transforme só a janela. Depois reduza as dimensões. Por fim, compare duas qualidades de JPEG nas mesmas dimensões. A diferença média absoluta é a média das distâncias entre os tons dos pixels correspondentes. Uma diferença pequena no quadro inteiro pode ocultar uma mudança local relevante.
+Como documentar uma cópia
+Preserve o original e atribua um identificador à cópia. Registre a origem, as dimensões antes e depois, o algoritmo de reamostragem, os parâmetros de janela e o formato de saída. Ao recortar, registre também a origem do recorte para transportar as coordenadas das máscaras. Use a mesma transformação geométrica para imagem e anotação, preservando os códigos das classes.
+Uma revisão de escopo em Odontologia encontrou resultados diferentes conforme a tarefa e o formato estudados. Defina qual detalhe precisa sobreviver e compare leituras independentes em pares de versões. Não transforme a preferência visual por uma imagem mais contrastada em conclusão sobre desempenho diagnóstico.
+Deixe a janela em 128 e 256. Reduza a largura da imagem de 480 para 120 pixels. Restaure a resolução e altere somente o JPEG. Observe as linhas de menor espaçamento.
+Registre dois ensaios, alterando uma variável por vez. Informe tamanho, diferença média e efeito nos traços finos. Proponha um critério de aceitação que dependa da tarefa.
+O que acontece se uma estrutura foi totalmente removida por um recorte?|Aumentar o brilho a recupera|É preciso voltar à fonte|Salvar em PNG a reconstrói|1|Nenhum ajuste de tons recupera pixels que estão fora da matriz.
+Uma cópia tem diferença média pequena. Isso garante que um detalhe localizado permaneceu visível?|Sim, para imagens cinza|Sim, se o arquivo for maior|Não, o erro local pode se diluir|2|A média global dá pouco peso a pequenas regiões. Avalie também o detalhe definido pela equipe.
+Vamos seguir a linha mais fina do padrão. Em qual trecho ela parece começar e terminar? Antes de mexer em qualquer controle, escolham o detalhe que vocês se comprometem a observar.
+Altere apenas a largura da janela. Restaure o valor e reduza a resolução. Pergunte se aumentar a janela agora recupera os traços. Compare o tamanho do JPEG sem mudar a resolução.
+Se duas equipes receberam arquivos diferentes, precisamos registrar essa diferença antes de interpretar a divergência. Guardem dois ensaios. A seguir, veremos como a perda de contexto afeta a resposta do leitor.
+win,jpeg,claim
+%%
+Como especialistas produzem uma referência
+Quando “não vi” significa “não consigo avaliar”?
+Concordância entre leitores
+Dois profissionais observam o mesmo recorte. Um assinala ausência de sobreposição. O outro diz que falta parte do trajeto. Se anotarmos apenas um zero na planilha, a equipe de Computação nunca saberá que houve dúvida sobre a própria possibilidade de avaliar a região.
+Um manual que caiba em uma página
+Defina primeiro a unidade, as estruturas necessárias e a condição mínima de qualidade. Neste exercício fictício, marque “sim” se as projeções se cruzam ou compartilham área visível. Marque “não” se há separação visível em toda a região de interesse. Se o campo estiver incompleto ou o limite for indistinguível, use “não avaliável”. Um toque de bordas sem área comum deve ir para revisão.
+Não confunda uma resposta não preenchida com uma avaliação impossível. A primeira é uma pendência de preenchimento. A segunda informa algo sobre a imagem e pode motivar nova revisão. Documente o motivo e o que fazer com essas linhas. Excluí-las silenciosamente pode tornar o conjunto artificialmente fácil.
+Leituras independentes
+Cada leitor registra sua observação sem conhecer a previsão do modelo nem a anotação do colega. Depois compare as respostas caso a caso. A concordância bruta é o número de coincidências dividido pelo número de pares completos. Cinco coincidências em seis pares correspondem a 83,3%. Isso não mede acurácia, pois nenhum dos leitores é tomado como verdade.
+Se quase todos os exemplos forem negativos, responder sempre “não” pode gerar alta concordância. Inspecione quais categorias são confundidas. Em estudos maiores, estatísticas que consideram o acordo esperado ao acaso podem complementar a tabela. Seis exemplos servem aqui para discussão, sem sustentar inferência clínica.
+Como resolver uma divergência
+O grupo volta à definição, registra a causa e decide se deve ajustar a instrução ou pedir uma terceira leitura. Para uma tarefa de aparência radiográfica, um consenso documentado pode ser uma referência útil. Uma pergunta sobre a presença efetiva de doença pode precisar de evidência independente e um desenho diferente.
+Se a regra for modificada, identifique quais casos antigos precisam de revisão. Preserve as duas respostas originais, a versão do manual, a decisão posterior e a justificativa. Esse histórico permite distinguir uma mudança na imagem de uma mudança na forma de interpretá-la.
+Anote os seis casos antes de revelar o segundo leitor simulado. Compare as respostas e selecione uma divergência para explicar. Se houver acordo completo, teste uma definição alternativa.
+Escreva a versão 2 de uma regra. Inclua um exemplo positivo, um negativo e uma condição não avaliável. Descreva quem decide um impasse e quais linhas devem ser revistas.
+Os leitores concordaram em cinco dos seis exemplos. O que podemos afirmar?|A concordância bruta foi de 83,3%|A sensibilidade foi de 83,3%|Cinco referências são verdadeiras|0|A concordância compara duas leituras. Para medir sensibilidade, é preciso definir uma referência positiva.
+Como registrar uma região cortada que impede aplicar o critério?|Como negativa|Como positiva por segurança|Como não avaliável, indicando a causa|2|Separar a ausência de um achado da falta de informação torna a revisão possível.
+Quero duas decisões independentes. Leiam a regra e registrem cada resposta em silêncio. Se ficarem em dúvida, anotem qual palavra da definição precisaria ser mais precisa.
+Revele o segundo leitor somente depois das seis respostas. Escolha S03 e pergunte se o problema está na anatomia ou na informação disponível no recorte. Peça uma revisão da regra em uma frase.
+Mesmo uma concordância perfeita não prova que os dois acertaram. Guardem as versões e as discordâncias. Na próxima aula vamos observar o efeito de uma única mudança de rótulo no treinamento.
+claim,dental
+%%
+Como o modelo aprende com exemplos
+Um único rótulo pode mudar a regra aprendida?
+Treino de um classificador
+Imagine um indicador sintético de nitidez, de zero a cem. Um especialista julgou se cada exemplo era adequado para uma tarefa. Vamos descobrir qual ponto de corte reproduz melhor essas decisões e o que acontece com exemplos novos.
+O que ajustamos no treino
+Chamamos de atributo a informação que entra no algoritmo. Aqui é um número. O rótulo é a decisão fornecida pelo leitor. A regra candidata prevê “adequado” quando o indicador é maior ou igual a um corte. A direção da comparação foi escolhida por quem desenvolveu o exercício. O valor do corte será aprendido.
+Para cada corte inteiro entre 0 e 101, conte os desacordos com os rótulos de treino. Escolha o corte com menos erros. Em empate, use o menor. Com duas observações, 35 inadequada e 55 adequada, qualquer corte de 36 a 55 funciona. O algoritmo adota 36. Esse desempate também faz parte do método e pode alterar o resultado em dados novos.
+Por que separar a validação
+A validação permite comparar alternativas antes de assumir um compromisso. Se os erros forem muitos, inspecione as definições, a representatividade e os atributos. Não mude rótulos apenas para melhorar a pontuação. A alteração realizada aqui é uma experiência controlada para mostrar o efeito de uma divergência.
+Um método muito flexível pode decorar particularidades do treino. É o sobreajuste. Um método muito restrito pode falhar até no treino. Se duas imagens têm o mesmo indicador e contexto muito diferente, talvez um número não represente a pergunta. O especialista pode indicar uma segunda informação, como a presença de toda a região necessária.
+Um teste que não guia ajustes
+Compare duas rodadas na validação e justifique a que deseja avaliar. Fixe a versão antes de abrir o teste. O laboratório trava os controles de treino ao revelar os exemplos finais. Recomeçar com o mesmo teste é uma repetição didática e não cria evidência independente.
+Uma mudança de sensor pode alterar o indicador mesmo quando a tarefa continua igual. Para saber se o método se transfere, a equipe precisa testar outros cenários com critérios de referência comparáveis. A pequena amostra sintética não fornece um ponto de corte utilizável no atendimento.
+Observe o corte inicial. Inverta a leitura de 45 no treino e compare os erros de validação. Reponha a leitura original, fixe a versão escolhida e só então revele o teste.
+Registre os dois cortes, as contagens de erro e o motivo da escolha. Explique por que olhar o teste a cada ajuste fragilizaria a conclusão.
+Qual informação o algoritmo ajusta no laboratório?|O ponto de corte|A finalidade do sistema|A definição clínica de qualidade|0|A finalidade e o significado dos exemplos foram definidos antes do treino.
+O teste ficou ruim. Você ajustou o modelo olhando esses erros. Como estimar de novo o desempenho de forma independente?|Repetir o mesmo teste|Coletar ou reservar outro teste independente|Excluir todos os erros antigos|1|O primeiro conjunto já influenciou o desenvolvimento. Um novo teste preservado é necessário para uma avaliação independente.
+Vamos fazer uma aposta sobre o corte. Quem escolheria cinquenta? Alguém usaria quarenta? Antes de rodar a busca, contem quantos exemplos cada escolha erra.
+Inverta a resposta associada a quarenta e cinco. Escreva o corte anterior ao lado do novo. Pergunte quais casos da validação mudaram de classe e se o leitor tinha uma justificativa para a troca.
+Vamos congelar a decisão. Ao abrir o teste, aceitem o resultado como parte da análise. O próximo passo é entender o que muda quando entregamos a matriz inteira ao modelo.
+ml,claim
+%%
+Redes neurais e contornos
+Duas máscaras com o mesmo Dice erram no mesmo lugar?
+Filtros e segmentação
+Na aula anterior, alguém forneceu um indicador pronto. Em uma rede convolucional, parte do aprendizado consiste em descobrir quais combinações locais dos pixels ajudam a tarefa. Vamos experimentar uma operação pequena e depois observar como avaliar um contorno.
+Um filtro percorre a imagem
+Imagine uma janela de três por três pixels. Multiplique cada intensidade pelo peso que ocupa a mesma posição e some os nove produtos. Repita o cálculo deslocando a janela. O resultado é um mapa de respostas. Um filtro que subtrai o lado esquerdo do direito responde a diferenças horizontais de intensidade, como as produzidas por uma borda vertical.
+Uma rede combina muitos filtros, termos de ajuste e funções não lineares. A função ReLU substitui valores negativos por zero. No treino, uma função de perda mede o desacordo com a referência e o algoritmo atualiza os pesos para reduzir a perda. O filtro manual desta página ilustra uma operação. Ele não foi treinado para reconhecer uma estrutura.
+Do mapa à máscara
+Uma rede de segmentação pode atribuir um escore a cada pixel. Um corte transforma escores em máscara binária. A equipe precisa decidir se inclui a borda, como trata regiões invisíveis e se o contorno deve ser contínuo. A promessa de automatizar o desenho não resolve divergências sobre o que desenhar.
+No aprendizado por transferência, o ajuste pode começar com pesos obtidos em outra tarefa. Isso pode ajudar com poucos exemplos, mas a utilidade depende da semelhança entre contextos e deve ser comparada sob o mesmo teste. Uma resposta intensa em um mapa de filtro, isoladamente, não mostra a causa de uma decisão clínica.
+Quanto as regiões coincidem?
+O coeficiente Dice é duas vezes a área em comum dividida pela soma das áreas das duas máscaras. Se a referência tem 100 pixels, a previsão tem 80 e há 72 em comum, o Dice é 144 dividido por 180, ou 0,80. Com ambas as máscaras vazias, a fórmula é indefinida. A convenção para esse caso precisa ser informada antes da análise.
+O mesmo total de pixels omitidos pode representar uma perda na extremidade ou uma interrupção no meio do trajeto. Por isso, examine localização, continuidade e distância entre bordas quando forem relevantes. Escolha as métricas de acordo com a finalidade do contorno e com a escala disponível.
+Alterne os filtros e acompanhe a soma no bloco 3 × 3. Depois mova uma falha de tamanho fixo entre a ponta e o meio da faixa. Compare a forma e o Dice.
+Anote a soma de um filtro e as áreas das máscaras. Explique qual das duas falhas interrompe a continuidade e proponha uma segunda medida.
+Com áreas 100 e 80 e interseção 72, qual o Dice?|0,72|0,80|0,90|1|Duas vezes 72 dividido por 180 resulta em 0,80.
+Qual afirmação sobre o filtro é válida?|Uma resposta alta confirma doença|O filtro manual já é uma rede treinada|Ele responde a um padrão local de intensidades|2|A operação é matemática. O significado depende do modelo, dos exemplos e da tarefa.
+Vamos esquecer por um momento a palavra inteligência. Temos nove valores e nove multiplicações. Qual lado do bloco é mais claro? Como o filtro traduz essa diferença em um número?
+Agora olhem as duas faixas. Vou mover a falha sem mudar seu tamanho. Peçam a um colega para informar apenas o Dice e a outro para descrever a continuidade. Quem conseguiu localizar o problema?
+O número resume parte do comportamento. O especialista ajuda a escolher o que mais precisa ser observado. Levem essa pergunta para a próxima aula, quando vamos contar erros de classificação.
+cnn,dental,claim
+%%
+O que os números do teste escondem
+Quantos alertas precisam de revisão a cada mil exames?
+Limiar e valor preditivo
+Uma equipe recebe a notícia de que um sistema tem 95% de acurácia. Se apenas cinco em cada cem exemplos forem positivos, uma regra que sempre responde “negativo” também acerta 95%. Ela deixa passar todos os positivos. Precisamos enxergar os quatro tipos de resultado.
+Leia uma coluna de cada vez
+Em mil exemplos com cem positivos de referência, um modelo sinaliza 90 deles e deixa passar 10. Dos 900 negativos, sinaliza 90 indevidamente e libera 810. Há 90 verdadeiros positivos, 10 falsos negativos, 90 falsos positivos e 810 verdadeiros negativos. A palavra verdadeiro aqui significa concordância com a referência definida.
+A sensibilidade pergunta quantos positivos foram encontrados, 90 sobre 100. A especificidade pergunta quantos negativos foram reconhecidos, 810 sobre 900. O valor preditivo positivo, ou VPP, pergunta quantos alertas correspondem a positivos, 90 sobre 180. São três perguntas e três denominadores. A acurácia soma os acertos e divide pelo total.
+O que muda quando o achado é raro
+Mantenha sensibilidade e especificidade em 90%. Com dez positivos em mil, esperamos nove alertas corretos e 99 falsos alertas. Agora apenas nove em 108 alertas correspondem a positivos. O VPP caiu para cerca de 8,3%. Essa é uma projeção sob taxas fixas, não uma garantia sobre outro serviço.
+O limiar transforma um escore em ação. Reduzi-lo inclui mais exemplos entre os alertas. Pode reduzir omissões e aumentar a fila de revisão. Um escore de 0,8 não garante probabilidade de 80%. Para interpretar escores como probabilidades, é necessário avaliar a calibração em contexto apropriado.
+Antes de aceitar uma comparação
+Pergunte quais equipamentos, populações e períodos estão representados. A mesma regra pode ter desempenho diferente em outro sensor. Compare erros por grupo, tamanhos de amostra e incerteza. Ao comparar leitura com e sem apoio, examine também o comportamento do profissional diante de uma sugestão errada.
+O laboratório usa três pontos de uma curva ilustrativa, com taxas definidas para dois aparelhos fictícios. Os números são contagens esperadas para mil exames. A escolha de um limiar deve considerar a consequência de perder um caso e a capacidade de revisar alertas. Nenhuma opção é uma recomendação clínica.
+No aparelho A, use o limiar intermediário e altere a frequência de 10% para 1%. Compare VPP e fila. Repita no aparelho B sem mudar o limiar.
+Escreva uma mensagem ao serviço com os quatro números, uma explicação do VPP e um motivo para revisar a escolha de limiar. Indique uma condição para suspender a simulação.
+Com 90 alertas verdadeiros e 90 falsos, qual é o VPP?|90%|10%|50%|2|O denominador é o total de alertas. Há 90 positivos de referência em 180 alertas.
+Se um modelo nunca sinaliza nada, mas há positivos, qual é sua sensibilidade?|Zero|Igual à acurácia|100%|0|Nenhum positivo foi detectado. Já o VPP fica indefinido porque não há alertas.
+Vou dizer apenas que o sistema acertou noventa e cinco por cento. Quem gostaria de usá-lo? Agora imaginem que a cada cem exames só cinco tenham o achado e que o sistema diga sempre não.
+Percorra a tabela começando pelos positivos da referência. Depois percorra a linha dos alertas. Pergunte por que a sensibilidade e o valor preditivo positivo usam denominadores diferentes.
+Troquem de aparelho e expliquem a alteração a quem coordena a fila. Um bom relatório descreve tanto o que pode ser perdido quanto o trabalho gerado pela revisão.
+met,dental,od
+%%
+Protocolo entre Odontologia e Computação
+Outra equipe consegue repetir a sua decisão?
+Oficina de protocolo
+Uma equipe escreve “retirar imagens ruins”. Outra elimina todas as imagens difíceis. Ao avaliar o resultado, o grupo percebe que os casos mais importantes desapareceram. A última oficina transforma decisões vagas em instruções verificáveis.
+O pacote mínimo para trabalhar juntos
+Comece por uma ficha de tarefa com usuário, decisão apoiada, unidade, exclusões e condição de interrupção. Adicione um dicionário de dados com nome do campo, tipo, valores permitidos e significado da ausência. Junte exemplos de fronteira, uma tabela de erros e um registro de versões. O pacote didático usa apenas identificadores fictícios.
+Uma boa pergunta para a Radiologia é “em que situação duas respostas diferentes seriam justificáveis?”. Uma boa pergunta para a Computação é “mostre em qual transformação a região deixou de aparecer”. Um arquivo de exemplo com o resultado esperado costuma esclarecer o que uma reunião deixou implícito.
+Teste de reprodução cruzada
+O grupo A entrega a versão 1 ao grupo B. Sem conversar, B aplica as regras aos seis casos da aula 4. A compara as respostas, separando divergência de interpretação, falha técnica e informação ausente. Os grupos discutem apenas depois dessa etapa. Um terceiro leitor pode arbitrar uma dúvida de interpretação quando houver evidência suficiente.
+Registre uma decisão completa. “S03 foi classificado como ausente na v1. O recorte não continha a região necessária. Na v2 registramos não avaliável e pedimos revisão do recorte. A Computação localizará derivados afetados. A Radiologia verificará a nova versão.” A alteração fica associada aos exemplos que precisam ser revistos.
+Que evidência ainda falta?
+Um resultado em dados retrospectivos não mostra como o sistema afeta o trabalho de pessoas. Antes de propor avaliação em serviço, explicite riscos, revisão humana, possibilidade de discordar, registro de incidentes e critérios de suspensão. O DECIDE-AI ajuda a organizar perguntas sobre fatores humanos e utilidade em avaliação clínica inicial.
+Esta oficina termina com uma proposta de trabalho. Qualquer etapa com pacientes, dados de saúde ou uso assistencial exige análise e autorizações próprias. Compartilhe no repositório aberto somente conteúdo fictício e autorizado. A troca de registros do serviço deve ocorrer em ambiente institucional apropriado, com acesso definido pelos responsáveis.
+Preencha a ficha com uma situação fictícia ou carregue o exemplo S03. Exporte a versão 1, peça uma leitura independente e gere a segunda versão com a justificativa.
+Entregue as duas versões e indique qual dúvida foi resolvida. Individualmente, descreva um risco residual e qual evidência faria você rever a decisão. Não inclua dados de pacientes.
+A equipe técnica alterou o recorte de todas as imagens. Qual ação preserva a rastreabilidade?|Sobrescrever a pasta original|Versionar o recorte e rever as anotações afetadas|Apagar os casos discordantes|1|A geometria pode mudar o contexto e a validade das anotações. Guarde a origem e a revisão.
+O que demonstra melhor que uma regra ficou compreensível?|Outra equipe a aplicou a exemplos novos e justificou a decisão|A ficha ficou maior|Todos usaram o mesmo programa|0|A reprodução independente testa a comunicação em condições mais próximas do trabalho conjunto.
+Distribuam a ficha sem explicá-la. A pessoa que escreveu precisa resistir à tentação de completar a instrução em voz alta. Anotem a primeira pergunta que o grupo leitor fizer.
+Voltem ao caso S03. Quem pode dizer se o contexto basta? Quem pode localizar o arquivo de origem? Quem tem autoridade para interromper uma etapa se a resposta não for confiável?
+Para encerrar, peço que cada pessoa diga uma decisão que antes deixaria para a outra equipe e que agora quer discutir em conjunto. Registrem o próximo responsável e o que ainda está em aberto.
+clin,who,claim,lg
