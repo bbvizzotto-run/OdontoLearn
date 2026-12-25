@@ -8,7 +8,7 @@ with sync_playwright() as pw:
  p=b.new_page(viewport={'width':1366,'height':880},offline=True)
  p.set_default_timeout(3500)
  errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
- def go(f='index.html',route=''):
+ def go(f='offline.html',route=''):
   p.goto((root/f).as_uri()+route);p.wait_for_timeout(80)
   assert not errors,errors
  def fit():
@@ -53,3 +53,49 @@ with sync_playwright() as pw:
    p.click('.tabs a:nth-child(3)');p.wait_for_selector('#notes');fit()
  assert not errors,errors
  b.close();print('OK desktop e celular, curso e aulas avulsas sem rede')
+
+# Verifica o catálogo e o leitor no mesmo caminho relativo do Pages.
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+from functools import partial
+class Static(SimpleHTTPRequestHandler):
+ def log_message(self,*args):pass
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(Static,directory=str(root)))
+Thread(target=server.serve_forever,daemon=True).start()
+host='http://127.0.0.1:%d/'%server.server_port
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or which('chromium') or None)
+ p=b.new_page(viewport={'width':1280,'height':720})
+ p.set_default_timeout(4000)
+ p.on('pageerror',lambda e:errors.append(str(e)))
+ p.on('response',lambda r:errors.append((r.status,r.url)) if r.status>=400 else None)
+ p.goto(host);p.wait_for_selector('#ficha h1');assert p.locator('.peca').count()==8
+ p.keyboard.press('ArrowRight');p.keyboard.press('Enter')
+ p.wait_for_selector('.caps');assert '#/aula/2' in p.url
+ p.click('[data-k="cap-2"]');p.wait_for_selector('#c2')
+ p.wait_for_timeout(350);assert 'cap=2' in p.url
+ p.keyboard.press('Escape');p.wait_for_selector('.caps');assert 'Continuar aula 2' in p.inner_text('.ficha')
+ p.click('nav a[href="#/busca"]');p.fill('#q','sensibilidade');p.wait_for_selector('#achados .peca')
+ p.click('nav a[href="#/laboratorios"]');p.click('[data-k="f-dados"]');p.wait_for_timeout(150);assert p.locator('.peca').count()==4
+ p.click('[data-k="lab-3-imagem"]');p.wait_for_selector('#orig');p.click('#keep');p.click('a.back')
+ p.wait_for_selector('.grade');assert 'laboratorios/dados' in p.url
+ p.click('nav a[href="#/roteiros"]');p.click('[data-k="doc-6"]');p.wait_for_selector('.script');assert 'modo=roteiro' in p.url
+ p.goto(host+'#/lab/7');p.wait_for_selector('#matrix')
+ p.goto(host+'#/aula/3/2');p.wait_for_selector('#c2')
+ for w,h in [(1366,800),(900,600),(390,844),(320,660)]:
+  p.set_viewport_size({'width':w,'height':h})
+  for route in ['','aula/1','aula/3','aula/8','laboratorios','busca','roteiros','sobre']:
+   p.goto(host+'#/'+route);p.wait_for_timeout(90)
+   fit()
+   if route.startswith('aula/'):
+    assert p.evaluate('document.querySelector(".botoes").getBoundingClientRect().bottom<=document.querySelector(".estantes").getBoundingClientRect().top+1'),(w,route)
+ for n in range(1,9):
+  p.goto(host+'#/aula/'+str(n));p.wait_for_selector('.caps')
+  links=p.locator('.caps a').evaluate_all('a=>a.map(x=>x.href)')
+  assert len(links)==6
+  for i,link in enumerate(links):
+   p.goto(link);p.wait_for_selector(['.paper','#c1','#c2','#c3','#res','#notes'][i]);fit()
+   assert not errors,errors
+ print('OK • catálogo, filtros, busca, teclado, progresso e 48 links de capítulos, laboratórios e atividades')
+ b.close()
+server.shutdown()
