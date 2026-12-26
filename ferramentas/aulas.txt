@@ -1,24 +1,23 @@
 Do raciocínio clínico à IA
 Quem escolhe o que a máquina deve responder?
 Regras e tarefas
-Imagine que uma equipe peça um programa para “avaliar terceiros molares”. A Computação poderia entregar um sistema que localiza o dente, enquanto a Radiologia esperava saber se o recorte permite avaliar a projeção das raízes em relação ao canal. Os dois trabalhos começam com imagens parecidas e terminam em respostas diferentes.
+Uma panorâmica mostra a projeção das raízes de um terceiro molar inferior atravessando o trajeto aparente do canal mandibular. Um colega pede que a IA “avalie o risco”. Qual seria o primeiro dado a pedir antes de escolher um algoritmo?
 O que significa aprender?
 Inteligência artificial é um campo amplo que inclui sistemas baseados em conhecimento e métodos que aprendem padrões. Em uma regra explícita, alguém escreve a condição e a consequência. Em aprendizado de máquina, ou machine learning, uma família de funções é escolhida e parâmetros são ajustados a partir de exemplos. Aprendizado profundo é uma parte desse campo que usa redes com várias camadas para aprender representações.
 Se a equipe fixa que todo recorte incompleto deve voltar para revisão, escreveu uma regra. Se mostra exemplos de recortes aceitáveis e inadequados para que um algoritmo aprenda a distingui-los, realizou aprendizado supervisionado. O exemplo acompanhado de uma resposta é chamado de exemplo rotulado. A decisão sobre o que conta como aceitável continua nas mãos de quem definiu a tarefa.
 Uma imagem, três perguntas
 A classificação responde por uma unidade, por exemplo, se a região é avaliável. A detecção indica onde estão os objetos, frequentemente por retângulos. A segmentação atribui uma categoria a cada pixel para representar a extensão de uma estrutura. Uma caixa pode conter muito fundo. Uma máscara pode delimitar o canal e ainda assim não responder se o exame é suficiente para determinada finalidade.
-Na experiência educacional do OpenDDR, descrever achados é uma forma de discutir hipóteses diferenciais. A simulação desta aula usa uma regra inventada sobre visibilidade. Ela permite seguir a origem de uma resposta, sem reproduzir o motor do OpenDDR. Uma hipótese sugerida por software não serve sozinha como diagnóstico confirmado ou como rótulo de referência.
+Um programa pode devolver um recorte marcado, uma classificação de visibilidade ou um escore de risco. Para testar cada saída, o especialista precisa decidir a unidade que será avaliada e de onde virá a resposta de referência. Peça ao colega um exemplo em que o dente esteja bem localizado e a relação com o canal ainda seja impossível de avaliar.
 Como perguntar ao especialista
 Comece com um verbo e uma unidade. “Classificar cada recorte de terceiro molar quanto à possibilidade de avaliar a sobreposição aparente na projeção.” Agora pergunte o que torna a resposta impossível. Se uma borda importante ficou fora do quadro, há motivo para pedir revisão do recorte. A ausência de informação não sustenta uma resposta negativa.
 Uma revisão de 16 estudos de leitura assistida encontrou diferenças entre tarefas. Em uma delas, a acurácia aumentou enquanto a sensibilidade diminuiu. Pergunte qual desempenho interessa ao serviço e com quem o sistema será comparado. Guarde essa questão para a aula 7.
-Troque o descritor de visibilidade mantendo o restante fixo. Depois mude a tarefa e explique por que a anotação necessária mudou.
+Altere a visibilidade do canal mantendo o restante fixo. Depois mude a tarefa e explique por que a anotação necessária mudou.
 Redija uma frase com usuário, tarefa, unidade e resultado esperado. Inclua uma situação que exige revisão. Peça que um colega descreva, sem ajuda, qual arquivo ele devolveria.
 A equipe quer desenhar o trajeto visível do canal, pixel por pixel. Que saída solicitar?|Uma classe por exame|Uma máscara de segmentação|Um retângulo por dente|1|Uma máscara dá a posição dos pixels. Uma caixa delimita uma área e uma classe resume uma unidade inteira.
 Se o algoritmo recebe a regra pronta, o que ele aprendeu com exemplos?|Nenhum parâmetro nessa regra|O diagnóstico de cada imagem|Uma rede neural|0|Executar uma condição programada é diferente de estimar seus parâmetros com dados.
 Abram a aula sem olhar as opções. Imaginem que eu acabei de pedir para vocês avaliarem uma panorâmica. Qual pergunta cada um achou que precisava responder? Vou anotar três verbos e pedir que alguém desenhe a saída esperada.
 Mostre o efeito de ocultar o canal. Pergunte quem escreveu a condição de revisão. Depois peça que uma dupla defenda por que um retângulo seria insuficiente para medir o contorno.
 Terminamos com uma especificação curta. Se outra pessoa entender algo diferente ao ler a frase, ela encontrou uma ambiguidade útil. Na próxima aula vamos descobrir quantos exemplos independentes realmente temos.
-od,who
 %%
 De um exame a um conjunto de dados
 Seis arquivos representam seis pessoas?
@@ -40,7 +39,6 @@ Apagar o nome do arquivo DICOM elimina todo o risco de identificação?|Sim, se 
 Vou desenhar uma árvore. Na raiz há uma pessoa, depois dois exames, depois os recortes. Contem os arquivos. Agora contem as pessoas. Qual desses números aparece no resumo do trabalho?
 Deixe a turma corrigir as linhas antes de mostrar a sugestão. Peça que escondam mentalmente o dente e observem apenas o código do aparelho. Ainda é possível antecipar a classe?
 Se sim, existe um atalho. Ninguém garante que o algoritmo o usou, mas o desenho permite que ele o faça. Vamos levar para a próxima aula uma imagem e o histórico das transformações que ela sofreu.
-claim,dic,lg
 %%
 O que muda quando tratamos uma imagem?
 A linha sumiu na aquisição ou na cópia?
@@ -62,7 +60,6 @@ Uma cópia tem diferença média pequena. Isso garante que um detalhe localizado
 Vamos seguir a linha mais fina do padrão. Em qual trecho ela parece começar e terminar? Antes de mexer em qualquer controle, escolham o detalhe que vocês se comprometem a observar.
 Altere apenas a largura da janela. Restaure o valor e reduza a resolução. Pergunte se aumentar a janela agora recupera os traços. Compare o tamanho do JPEG sem mudar a resolução.
 Se duas equipes receberam arquivos diferentes, precisamos registrar essa diferença antes de interpretar a divergência. Guardem dois ensaios. A seguir, veremos como a perda de contexto afeta a resposta do leitor.
-win,jpeg,claim
 %%
 Como especialistas produzem uma referência
 Quando “não vi” significa “não consigo avaliar”?
@@ -84,7 +81,6 @@ Como registrar uma região cortada que impede aplicar o critério?|Como negativa
 Quero duas decisões independentes. Leiam a regra e registrem cada resposta em silêncio. Se ficarem em dúvida, anotem qual palavra da definição precisaria ser mais precisa.
 Revele o segundo leitor somente depois das seis respostas. Escolha S03 e pergunte se o problema está na anatomia ou na informação disponível no recorte. Peça uma revisão da regra em uma frase.
 Mesmo uma concordância perfeita não prova que os dois acertaram. Guardem as versões e as discordâncias. Na próxima aula vamos observar o efeito de uma única mudança de rótulo no treinamento.
-claim,dental
 %%
 Como o modelo aprende com exemplos
 Um único rótulo pode mudar a regra aprendida?
@@ -106,7 +102,6 @@ O teste ficou ruim. Você ajustou o modelo olhando esses erros. Como estimar de 
 Vamos fazer uma aposta sobre o corte. Quem escolheria cinquenta? Alguém usaria quarenta? Antes de rodar a busca, contem quantos exemplos cada escolha erra.
 Inverta a resposta associada a quarenta e cinco. Escreva o corte anterior ao lado do novo. Pergunte quais casos da validação mudaram de classe e se o leitor tinha uma justificativa para a troca.
 Vamos congelar a decisão. Ao abrir o teste, aceitem o resultado como parte da análise. O próximo passo é entender o que muda quando entregamos a matriz inteira ao modelo.
-ml,claim
 %%
 Redes neurais e contornos
 Duas máscaras com o mesmo Dice erram no mesmo lugar?
@@ -128,7 +123,6 @@ Qual afirmação sobre o filtro é válida?|Uma resposta alta confirma doença|O
 Vamos esquecer por um momento a palavra inteligência. Temos nove valores e nove multiplicações. Qual lado do bloco é mais claro? Como o filtro traduz essa diferença em um número?
 Agora olhem as duas faixas. Vou mover a falha sem mudar seu tamanho. Peçam a um colega para informar apenas o Dice e a outro para descrever a continuidade. Quem conseguiu localizar o problema?
 O número resume parte do comportamento. O especialista ajuda a escolher o que mais precisa ser observado. Levem essa pergunta para a próxima aula, quando vamos contar erros de classificação.
-cnn,dental,claim
 %%
 O que os números do teste escondem
 Quantos alertas precisam de revisão a cada mil exames?
@@ -150,7 +144,6 @@ Se um modelo nunca sinaliza nada, mas há positivos, qual é sua sensibilidade?|
 Vou dizer apenas que o sistema acertou noventa e cinco por cento. Quem gostaria de usá-lo? Agora imaginem que a cada cem exames só cinco tenham o achado e que o sistema diga sempre não.
 Percorra a tabela começando pelos positivos da referência. Depois percorra a linha dos alertas. Pergunte por que a sensibilidade e o valor preditivo positivo usam denominadores diferentes.
 Troquem de aparelho e expliquem a alteração a quem coordena a fila. Um bom relatório descreve tanto o que pode ser perdido quanto o trabalho gerado pela revisão.
-met,dental,od
 %%
 Protocolo entre Odontologia e Computação
 Outra equipe consegue repetir a sua decisão?
@@ -172,4 +165,3 @@ O que demonstra melhor que uma regra ficou compreensível?|Outra equipe a aplico
 Distribuam a ficha sem explicá-la. A pessoa que escreveu precisa resistir à tentação de completar a instrução em voz alta. Anotem a primeira pergunta que o grupo leitor fizer.
 Voltem ao caso S03. Quem pode dizer se o contexto basta? Quem pode localizar o arquivo de origem? Quem tem autoridade para interromper uma etapa se a resposta não for confiável?
 Para encerrar, peço que cada pessoa diga uma decisão que antes deixaria para a outra equipe e que agora quer discutir em conjunto. Registrem o próximo responsável e o que ainda está em aberto.
-clin,who,claim,lg

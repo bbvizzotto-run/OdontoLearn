@@ -1,0 +1,32 @@
+Ao final, você deverá distinguir reprodutibilidade de validade, calcular o acordo além do esperado pelas frequências dos leitores e devolver uma divergência à equipe com justificativa verificável.
+@claim
+# Construa um manual que sobreviva à troca de turno
+Comece com dois desenhos de bordas quase tangentes. Peça que duas pessoas descrevam, sem usar as palavras sim e não, o que conseguem observar. Uma pode seguir a cortical inteira e interpretar um cruzamento. Outra pode ter completado mentalmente o trajeto interrompido. Transformar essa diferença diretamente em um voto apaga a causa da divergência.
+Uma regra operacional de treinamento pode começar pela pergunta “o trecho que precisamos comparar está inteiramente dentro do campo?”. Se a resposta for negativa, registre a limitação e interrompa a classificação de sobreposição. Se positiva, pergunte se os limites são discerníveis. Só então aplique o critério geométrico do exercício. Uma dúvida residual vai à revisão com o motivo. Guarde separadamente a observação e o destino administrativo do caso.
+|Código fictício|Evidência registrada|Destino
+|S01|Há área comum visível|Presente
+|S02|Há intervalo visível em todo o trecho|Ausente
+|S03|O recorte termina antes da região|Não avaliável por campo
+|S04|Os traços parecem tangentes|Revisar o critério de contato
+|S05|Formulário sem resposta|Cobrar preenchimento
+Essa tabela exemplifica um manual fictício independente da ordem dos cartões do laboratório. Escolha exemplos próximos da fronteira, inclua a regra que falhou e um contraexemplo. Reserve uma série ainda não discutida para medir a reprodutibilidade depois da calibração. A lista CLAIM solicita a definição da referência, a qualificação dos anotadores e a maneira de medir e resolver variabilidade. [claim]
+@kap
+# Decomponha as coincidências
+Considere cem pares completos e duas categorias nominais. Quarenta e cinco pares são positivos para ambos, 45 negativos para ambos e os outros dez se dividem igualmente nas duas direções. A frequência de respostas positivas de cada leitor é 50%. Se combinássemos respostas independentes com essas margens, esperaríamos 0,5 × 0,5 de positivos em comum e mais 0,5 × 0,5 de negativos em comum. O acordo observado é 0,90 e o esperado pelo modelo de independência é 0,50. [kap]
+= κ de Cohen = (acordo observado − acordo esperado) / (1 − acordo esperado)
+O excedente observado é 0,40 e o espaço para melhorar sobre o esperado é 0,50. O quociente é 0,80. Faça agora uma mudança na composição da série, preservando o número de desacordos. Use o exemplo raro abaixo e observe para onde foram as coincidências positivas.
+~
+?Por que o segundo cenário produz κ negativo mesmo com 90% de coincidências?|Cada leitor marcou só cinco positivos em cem e nenhum par positivo coincidiu. O acordo esperado é 0,05² + 0,95² = 0,905. O observado fica ligeiramente abaixo dele. O resultado de aproximadamente −0,053 convida a examinar as margens e os casos raros. Não prova que os leitores discordem deliberadamente.
+# Escolha a análise pela escala
+Para dois leitores e categorias nominais, o exemplo usa kappa simples. Em uma escala ordenada, discordar entre categorias vizinhas pode ter outro significado que discordar entre extremos. Um kappa ponderado exige declarar os pesos. Para uma medida contínua em milímetros, avalie diferenças em unidades físicas e escolha o modelo de concordância apropriado. Uma correlação perfeita ainda seria possível se um leitor somasse sempre dois milímetros. [kap]
+Se os mesmos indivíduos fornecerem vários dentes, os pares podem ser dependentes. Para discutir incerteza, peça ao estatístico que preserve o agrupamento por indivíduo. Apresente também a tabela completa e quantos casos ficaram sem leitura. Uma turma que decide analisar só os avaliáveis precisa mostrar quantos cada leitor considerou impossíveis de avaliar.
+@claim,third
+# O que muda quando o examinador é o mesmo?
+No estudo de Madlum sobre cárie proximal, o kappa intraexaminador informado foi 0,742 e o interexaminador foi 0,475. Na primeira comparação a pergunta é se a pessoa reproduz a própria decisão. Na segunda é se outra pessoa chega à mesma conclusão. Para avaliar acerto, o estudo dispôs de uma terceira informação, a microtomografia. Os dois coeficientes por si sós não informam quantas lesões foram detectadas. [mad]
+# Quando os dois leitores erram juntos
+Imagine dois leitores treinados com o mesmo exemplo incorreto. Ambos marcam sobreposição projetada como contato anatômico em todos os casos. A concordância pode ser alta e o alvo continuar mal definido. Uma referência tomográfica responde à pergunta sobre contato observado na TCFC. Para avaliar um desfecho neurossensorial, precisamos de seguimento. Se apenas os casos suspeitos tiverem confirmação, o subconjunto verificado pode representar um espectro diferente do conjunto que se deseja estudar. Registre o motivo da disponibilidade da referência e a quantidade sem confirmação. [third] [claim]
+?Um terceiro avaliador sempre resolve a dúvida?|Se o limite saiu do recorte, votar não o traz de volta. Registre a limitação técnica e peça revisão da origem quando cabível. Quando há informação e duas interpretações defensáveis, preserve o desacordo, aplique a regra de arbitragem e documente qual evidência fundamentou a decisão.
+!Troquem os manuais sem explicação oral. Entreguem leituras iniciais, matriz de pares, lista de não avaliáveis e ata de uma divergência. A ata deve indicar o que mudou, quem revisará registros anteriores e qual série nova testará a revisão.
++Dois leitores disseram sempre ausente. Qual é o kappa simples?|Um|Zero|Indefinido|2|O acordo esperado é um e o denominador é zero.
++Como avaliar a estabilidade do próprio leitor?|Reapresentar casos em ordem diferente após intervalo planejado|Comparar o leitor com o algoritmo|Pedir consenso imediato|0|A repetição independente permite estimar concordância intraexaminador.
++Ambos concordam que as projeções se cruzam. Isso comprova contato tridimensional?|Sim, pois há maioria|Ainda é preciso uma referência apropriada para contato|Sim, se κ superar 0,8|1|A definição do alvo antecede a escolha da estatística.

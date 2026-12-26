@@ -1,0 +1,32 @@
+Ao final você deverá localizar onde um detalhe se perdeu, transportar uma marcação entre duas matrizes e desenhar um teste para descobrir se uma cópia ainda serve à tarefa.
+@win,claim
+# O que exatamente chegou ao programa?
+Uma linha possui códigos 104, 104, 112, 104. No arquivo há uma diferença de oito unidades. Agora pergunte a quem fez a exportação se o programa recebeu a matriz de valores armazenados, valores após uma transformação de modalidade ou uma captura do monitor. Em um objeto DICOM monocromático essas etapas podem ter significados distintos. Examine primeiro a interpretação dos pixels e as transformações aplicáveis ao objeto. Em seguida, procure os parâmetros ou a tabela de apresentação dos tons de interesse. [win]
+Para visualizar o princípio, use a escala linear simplificada abaixo. C é o centro, W é a largura positiva e limitar significa cortar valores menores que zero ou maiores que um. O simulador arredonda a saída para oito bits. A função LINEAR padrão do DICOM tem convenções próprias de meio nível, largura menos um e caso especial para largura um. O exercício contínuo ilustra a janela e não implementa um leitor DICOM. [win]
+= saída = arredondar(255 × limitar((entrada − C) / W + 0,5))
+~
+?Aproxime o centro de 108 e estreite a janela. Depois leve o centro até 180. Como os tons podem voltar a coincidir?|Enquanto os dois sinais estão no intervalo, uma largura menor amplia sua diferença. Quando ambos caem abaixo do limite inferior, a saída de ambos é zero. Se você recebeu só essa exportação, nenhuma nova janela recupera quais eram os dois valores.
+# Uma medida precisa pode estar na escala errada
+Suponha espaçamento de 0,10 mm por amostra em um plano de teste. Uma faixa com oito amostras ocupa 0,8 mm nesse plano. Depois de reduzir cada eixo por quatro, ela ocupará cerca de duas amostras com espaçamento efetivo de 0,40 mm. Conservar 0,10 no cabeçalho da cópia produziria uma medida de 0,2 mm. Em uma projeção panorâmica ainda seria preciso discutir magnificação e distorção locais antes de traduzir essa medida para a anatomia.
+@jpeg
+# Quando a grade cria uma estrutura
+Anote a sequência 0, 255, 0, 255, 0, 255. Uma redução que guarda uma coluna em cada par produz só zeros ou só 255 dependendo do ponto de partida. Uma média por par produz cinza uniforme. A primeira operação criou uma aparência que depende da fase de amostragem. A segunda removeu o padrão antes de reduzir. Ambas perderam a alternância.
+Uma grade de passo 0,10 mm amostra dez vezes por milímetro. O limite teórico de Nyquist é cinco ciclos por milímetro. Com passo 0,40 passa a 1,25. Isso explica por que se filtra antes de subamostrar. É um limite ideal de amostragem. Ruído, resposta do detector e movimento também afetam o detalhe discernível. [sample]
+|Operação isolada|Controle a manter|O que procurar
+|Janela|Matriz de entrada|Quantos valores foram saturados?
+|Redução|Campo de visão|Os pares de linhas continuam separados?
+|JPEG com perdas|Dimensões e janela|Há blocos ou oscilações junto à borda?
+|Recorte|Escala da matriz|O leitor ainda consegue seguir o trajeto?
+# Como uma média esconde um erro
+Em uma matriz de 100 × 100, altere dez amostras de 0 para 200. A diferença absoluta média é 2.000/10.000 = 0,2 nível. Dentro da linha com as dez amostras afetadas o erro médio é 200 se a região analisada contiver apenas essas dez posições. Compare a região demarcada antes da transformação com o quadro inteiro. Escolher a região depois de ver o erro mudaria a pergunta.
+@claim,jpeg
+# Leitura crítica de um experimento de transmissão
+Madlum e colegas estudaram vinte imagens interproximais de quarenta dentes posteriores em modelos experimentais. Variaram TIFF, BMP, PNG e JPEG e compararam arquivos sem transmissão e enviados por dois aplicativos. Cinco examinadores usaram uma escala de cinco pontos. A microtomografia forneceu a referência para cárie proximal. Nesse arranjo, as diferenças nas métricas estudadas não atingiram significância estatística para formato ou transmissão. [mad]
+Uma revisão de escopo reuniu dezoito estudos de imagens intraorais, doze com periapicais e seis com interproximais. Dez abordaram cárie. Pergunte o que foi medido antes de citar a revisão em uma decisão sobre panorâmicas. Os leitores, a estrutura a ser examinada e a forma de produzir o arquivo determinam o alcance da comparação. [jpeg]
+?Isso demonstra que qualquer aplicativo preserva a avaliação de um canal mandibular por uma rede?|A experiência avaliou leitores e outra tarefa. Um teste de equivalência exigiria definir uma margem aceitável e verificar se o intervalo do efeito cabe nela. Também seria preciso controlar versão do aplicativo, tamanho final e transformação recebida pela rede. Capacidade técnica de transmitir arquivos não confere autorização para compartilhar dados de saúde.
+# Entrega à Computação
+Um ponto nas coordenadas de borda (300, 180), medido desde o canto superior esquerdo, passa por um recorte com origem (100, 60). No recorte fica em (200, 120). Ao reduzir pela metade, chega a (100, 60). Uma máscara categórica pede um método que preserve os identificadores, como o vizinho mais próximo. Verifique visualmente estruturas finas após a transformação. Declare se a biblioteca usa centros ou bordas de pixel.
+!Prepare uma comparação pareada entre original e cópia. Especifique a tarefa e a margem antes do ensaio, sorteie a ordem, controle a memória da primeira leitura e use a mesma referência independente. Separe o estudo dos leitores do teste da rede congelada. Entregue a cadeia de transformações com uma coordenada conferida.
++Dois tons distintos viraram zero na exportação. Qual arquivo permite rever sua diferença?|O original anterior à janela|A cópia ampliada|Uma segunda compressão|0|O corte de valores fez duas entradas convergirem na mesma saída.
++Uma marca em x = 300 sofre recorte com origem 100 e redução à metade. Onde fica na convenção de bordas?|150|100|200|1|Primeiro subtraia a origem, depois aplique a escala.
++Qual conclusão o experimento de Madlum permite?|A transmissão é autorizada para qualquer exame|Toda rede preservará o desempenho|Não se detectou diferença nas condições avaliadas|2|A tarefa, os leitores e o desenho experimental delimitam a inferência.

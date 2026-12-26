@@ -1,0 +1,43 @@
+Ao terminar, você deverá montar um inventário auditável, localizar vazamentos mesmo com arquivos de nomes diferentes e propor um teste que responda à pergunta do serviço.
+@claim
+# O primeiro arquivo a enviar é um inventário
+A equipe de Odontologia comunica que há duas mil imagens disponíveis. Antes de combinar treinamento, peça um quadro de contagens por origem, período e tipo de exame, sem identificadores pessoais. Saber que dois mil recortes vieram de 500 panorâmicas de 430 pessoas muda a avaliação do volume e das dependências. O dado inicial que falta pode ser uma chave de ligação, e não mais uma imagem.
+|Pessoa fictícia|Exame|Derivação|Origem|Destino
+|P01|E10|Lado direito|A|Treino
+|P01|E10|Cópia JPEG do lado direito|A|Teste
+|P01|E11|Novo exame após seis meses|B|Validação
+|P02|E12|Lado esquerdo|B|Teste
+A segunda linha repete quase toda a informação da primeira. A terceira não é duplicata, mas compartilha anatomia e possivelmente tratamentos anteriores. Para estimar desempenho em pessoas inéditas, agrupe as três. Para estimar acompanhamento em pessoas já conhecidas, desenhe outro estudo com uma data de corte e explique o que o modelo poderia conhecer até aquela data. [claim]
+# Quanto vazamento pode haver num sorteio ingênuo?
+Suponha que cada pessoa contribua com dois recortes, sorteados independentemente para treino com probabilidade 0,8 ou teste com probabilidade 0,2. Uma pessoa vaza quando o primeiro entra no treino e o segundo no teste, ou vice-versa. A probabilidade vale 0,8 × 0,2 + 0,2 × 0,8 = 0,32. Em 100 pessoas, esperaríamos 32 repartidas, mesmo sem nenhuma cópia idêntica.
+= P(dividir uma pessoa) = 1 − pᵏ − (1 − p)ᵏ
+O expoente k conta os derivados por pessoa. Subtraímos os dois eventos sem mistura, todos no treino ou todos no teste. A fórmula supõe duas partições e sorteios independentes. Ela não estima quanto a acurácia foi inflada. Confira o efeito de criar mais recortes. Depois teste uma alocação por pessoa no laboratório.
+~
+?Um verificador de arquivos idênticos resolve o problema?|Ele encontra cópias byte a byte. Uma conversão para JPEG pode alterar os bytes e preservar a identidade anatômica. A equipe precisa reconstruir as relações entre pessoas, exames, lados e versões. Imagens sem ligação confiável devem ter destino documentado.
+@dic,lg
+# Como compartilhar informação sem perder a origem
+Separe três objetos. O inventário informa quantos registros existem. O dicionário define o significado de cada coluna. O manifesto liga cada arquivo autorizado ao grupo e à versão de processamento. Comece a conversa com os dois primeiros. Se a finalidade puder ser discutida com uma linha fictícia, não há razão pedagógica para circular uma imagem clínica.
+|Campo do exemplo|Exemplo|Regra de aceitação
+|grupo|P01|Mesmo código em todos os exames da pessoa
+|imagem_origem|E10|Um original preservado por identificador
+|derivado|D02|Informa lado, recorte e transformação
+|avaliabilidade|NA|Motivo obrigatório se não avaliável
+|referencia|pendente|Distinguir vazio, negativo e ainda não lido
+|particao|treino|Nenhum grupo cruza o teste de pessoas novas
+No fluxo real, o serviço custodiante deve controlar a vinculação com a identidade. Se houver chave que permita reidentificação, consulte os responsáveis por proteção de dados antes de chamar a base de anônima. A opção de limpeza de pixels da norma DICOM trata informação inscrita na própria matriz. Ela ilustra por que uma planilha sem nome não prova que a imagem também está livre de identificadores. [dic] [lg]
+# Auditoria que as duas áreas conseguem executar
+Solicite uma tabela que cruze a origem com o rótulo. Se houver 100 positivos e nenhum negativo no aparelho A, e o inverso em B, o nome do equipamento já separa as classes. Retirar a coluna da planilha pode não resolver o problema, pois bordas, ruído e processamento permanecem na imagem. Peça também a distribuição por período e por presença de restaurações. Um padrão diferente entre serviços pode ter uma explicação clínica.
+?O que fazer se o serviço B só dispõe de encaminhamentos complexos?|Declare a população realmente representada. Se a finalidade inclui exames de rotina, procure amostra compatível e avalie separadamente o desempenho por origem. Repetir recortes de casos complexos não cria os exames ausentes.
+@claim
+# O que aconteceu ao trocar de centro?
+Krois e colegas avaliaram a detecção de lesões apicais em panorâmicas. Usaram 650 imagens da Charité, na Alemanha, e 650 da KGMU, na Índia. Na comparação inicial, treinaram com 500 imagens da Charité e avaliaram 150 imagens de cada centro. A medida F1 combina a proporção de alertas corretos e a proporção de positivos detectados. Não equivale à porcentagem de exames corretos. [ext]
+|Teste com treino inicial na Charité|F1 médio ± desvio padrão
+|Charité|54,1 ± 0,8%
+|KGMU|32,7 ± 0,8%
+A diferença foi de 21,4 pontos percentuais. Alinhar características dos pixels não solucionou a transferência. Ao modificar a participação de imagens da KGMU no treino, o desempenho nesse centro melhorou, enquanto o da Charité diminuiu. A composição dos casos, incluindo restaurações e obturações de canais, ajudou a interpretar as diferenças. O artigo não autoriza concluir que uma nacionalidade ou um aparelho causou o efeito. [ext]
+# Defina o teste antes de receber os resultados
+Para testar pacientes inéditos do mesmo período, separe grupos por pessoa. Para verificar se a atualização de um sensor mudou o desempenho, reserve um período posterior e documente outras mudanças simultâneas. Para verificar transferência geográfica, preserve um serviço externo e sua rotina de aquisição. Se o serviço externo passa a fornecer exemplos para ajustar o modelo, reserve novos casos para testar a versão adaptada.
+!Simulem uma reunião de recebimento da base. Entreguem um inventário com contagens antes e depois de cada exclusão, uma tabela por aparelho e rótulo e uma regra para os exames sem chave de grupo. O grupo revisor deve identificar qual população a avaliação representa e qual afirmação ainda seria prematura.
++Cada pessoa fornece dois recortes sorteados independentemente em 80% e 20%. Qual a probabilidade de aparecer nos dois conjuntos?|16%|32%|80%|1|Há duas ordens possíveis de separação, cada uma com probabilidade de 16%.
++O F1 foi menor em outro centro. Qual hipótese merece investigação?|A composição clínica da amostra e a forma de aquisição|O idioma falado pelos pacientes explica a queda|A diferença só pode ser uma falha de arquivo|0|O estudo encontrou diferenças ligadas ao estado dentário. A contribuição de fatores específicos precisa ser investigada.
++O serviço de teste enviou imagens para ajustar o modelo. O que fazer para avaliar a versão nova?|Excluir as previsões ruins|Reapresentar a pontuação antiga|Reservar casos independentes que não orientaram mudanças|2|A informação usada para adaptar o sistema já participou de seu desenvolvimento.

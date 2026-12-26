@@ -2,11 +2,13 @@
 
 **Inteligência artificial em radiologia odontológica** é uma proposta de curso de extensão de 20 horas, com oito encontros de duas horas e oito atividades orientadas de 30 minutos. A turma aprende a preparar dados, comunicar critérios, treinar um modelo simples e discutir seus erros. Não é necessário saber programar.
 
-[**Abrir o OdontoLearn**](https://bbvizzotto-run.github.io/OdontoLearn/) · [Laboratórios](https://bbvizzotto-run.github.io/OdontoLearn/#/laboratorios) · [Roteiros](https://bbvizzotto-run.github.io/OdontoLearn/#/roteiros)
+[**Abrir o OdontoLearn**](https://bbvizzotto-run.github.io/OdontoLearn/) · [Referências comentadas](https://bbvizzotto-run.github.io/OdontoLearn/referencias.html) · [Laboratórios](https://bbvizzotto-run.github.io/OdontoLearn/#/laboratorios) · [Roteiros](https://bbvizzotto-run.github.io/OdontoLearn/#/roteiros)
 
 [Baixar o curso em um HTML](https://github.com/bbvizzotto-run/OdontoLearn/raw/refs/heads/main/offline.html) · [Baixar o repositório em ZIP](https://github.com/bbvizzotto-run/OdontoLearn/archive/refs/heads/main.zip) · [Ler a proposta](projeto/Projeto_Extensao_IA_Radiologia.pdf) · [Guia de aplicação](roteiros/Guia_de_aplicacao.md)
 
 Acesse o catálogo no GitHub Pages. Para estudar sem conexão com um arquivo único, baixe **offline.html** e abra no navegador. Se optar pelo ZIP, extraia os arquivos primeiro. O catálogo e as oito aulas funcionam sem servidor e sem conexão. A consulta às publicações externas requer internet. A visualização de código do GitHub não executa o HTML.
+
+A bibliografia reúne 27 fontes. Cada aula traz citações no texto, perguntas com resolução e uma oficina de interpretação. Os resultados publicados estão identificados separadamente dos cálculos com dados fictícios.
 
 ## Percurso
 
@@ -21,7 +23,7 @@ Acesse o catálogo no GitHub Pages. Para estudar sem conexão com um arquivo ún
 | [07. Métricas e limiar](aulas/aula-07.html) | Matriz de confusão em dois aparelhos fictícios | [Roteiro 07](roteiros/aula-07.md) |
 | [08. Protocolo entre equipes](aulas/aula-08.html) | Ficha de trabalho exportável e revisão cruzada | [Roteiro 08](roteiros/aula-08.md) |
 
-Cada aula tem três capítulos, um laboratório, duas questões com feedback, uma tarefa, um roteiro de leitura e fontes comentadas por assunto. Os roteiros distribuem o tempo entre leitura, prática e discussão. O material foi inspirado na organização do [VideoLab](https://github.com/bbvizzotto-run/VideoLab). A experiência do OpenDDR motiva a primeira aula, que usa uma simulação independente.
+Cada aula tem três capítulos, uma simulação quantitativa, um laboratório, cinco questões com feedback, uma tarefa, um roteiro de leitura e fontes comentadas por assunto. Os roteiros distribuem o tempo entre leitura, prática e discussão. O material foi inspirado na organização do [VideoLab](https://github.com/bbvizzotto-run/VideoLab). A primeira oficina usa um esquema de terceiro molar e canal mandibular para separar aparência radiográfica, contato tomográfico e desfecho clínico.
 
 ## Uso no Moodle e em sala
 
@@ -54,7 +56,9 @@ A oferta proposta entre UNIPAMPA e UFRGS depende de aprovação, aceite dos envo
 
 ## Manutenção
 
-Edite os textos em `ferramentas/aulas.txt` e `ferramentas/oficinas.txt`, separados por linhas com dois sinais de porcentagem. Preserve uma linha por campo. A ordem dos campos da aula é título, pergunta, laboratório, abertura, três blocos com título e dois parágrafos, instrução, entrega, duas questões, três falas e chaves bibliográficas. Cada oficina acrescenta situação, dinâmica, responsabilidades e resultado esperado. Use somente conteúdo autoral confiável, pois o gerador incorpora as seções ao HTML.
+Edite os textos em `ferramentas/aulas.txt` e `ferramentas/oficinas.txt`, separados por linhas com dois sinais de porcentagem. Preserve uma linha por campo. A ordem dos campos da aula é título, pergunta, laboratório, abertura, três blocos com título e dois parágrafos, instrução, entrega, duas questões iniciais e três falas. Cada oficina acrescenta situação, dinâmica, responsabilidades e resultado esperado. Use somente conteúdo autoral confiável, pois o gerador incorpora as seções ao HTML.
+
+O conteúdo aprofundado está em `ferramentas/estudo/01.txt` a `08.txt`. Após o objetivo, cada linha iniciada por `@` abre um dos três capítulos e cita as fontes da introdução. Use `[chave]` para citar no parágrafo, `#` para subtítulo, `|` para linhas de tabela, `=` para cálculo, `~` para a simulação, `?` para pergunta com resolução, `!` para o desafio e `+` para três questões adicionais. O cadastro bibliográfico em `ferramentas/fontes.txt` usa campos separados por barra vertical. As simulações estão em `ferramentas/simuladores.js`. O gerador produz também a bibliografia comentada.
 
 O menu usa `index.html` e `assets/`, com adaptação do VideoLab sob MIT. As fontes Barlow ficam em [assets/fontes](assets/fontes/OFL.txt) sob SIL OFL. A lógica de navegação do leitor está em `ferramentas/player.js`. A interface das aulas está em `ferramentas/modelo.html`, os simuladores em `ferramentas/labs.js` e os links em `ferramentas/gerar.py`. Execute `python3 ferramentas/gerar.py` para reconstruir o catálogo, as aulas e os roteiros com a biblioteca padrão do Python 3.10 ou posterior.
 

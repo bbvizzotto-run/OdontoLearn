@@ -18,6 +18,18 @@ with sync_playwright() as pw:
  go();assert p.locator('.card').count()==8
  p.screenshot(path='home.png');p.click('a.primary');p.click('ol a');p.wait_for_timeout(90);assert p.evaluate('Math.abs(document.querySelector("#c1").getBoundingClientRect().top)<10')
  for n in range(1,9):
+  go(route=f'#/aula/{n}');fit()
+  assert p.locator('.refs li').count()>=3
+  assert p.locator('.cite').count()>=4
+  assert p.locator('.reflect').count()>=2
+  p.click('#refsJump'); assert p.locator('#refs').evaluate('el=>document.activeElement===el')
+  p.click('#refsTop');p.click('#demoJump')
+  initial=p.inner_text('#outcome')
+  assert ['30,8%', '32,0%', '7 níveis', '0,800', '0,511', '0,500', 'iguais', '85 acertos'][n-1] in initial,initial
+  p.keyboard.press('ArrowRight');assert p.inner_text('#outcome')!=initial
+  p.locator('#sim button').first.click();assert p.inner_text('#outcome')==initial
+  if n==4:
+   p.locator('#sim button').last.click();assert '0,053' in p.inner_text('#outcome')
   go(route=f'#/lab/{n}');fit()
   if n==1:pick('vis',1);assert 'incompleto' in res()
   if n==2:assert 'P01' in res();p.click('#group');assert 'independentes' in res()
@@ -39,6 +51,10 @@ with sync_playwright() as pw:
   with p.expect_download() as dn:p.click('#report')
   assert len(Path(dn.value.path()).read_text())>200
   p.click('.tabs a:nth-child(3)');p.click('button.choice');p.fill('#notes','abc');p.click('#done')
+  assert p.locator('.choice').count()==15
+  for i in range(5):
+   p.locator('#q'+str(i)+' button').last.click()
+   assert len(p.inner_text('#fb'+str(i)))>20
   p.click('.tabs a:nth-child(4)')
   with p.expect_download() as dn:p.click('#download')
   assert len(Path(dn.value.path()).read_text())>1400
@@ -46,6 +62,7 @@ with sync_playwright() as pw:
  for w in [390,320]:
   p.set_viewport_size({'width':w,'height':844});go();fit()
   if w==390:p.screenshot(path='mobile.png')
+  go('referencias.html');fit();assert p.locator('.bib').count()==8
   for i in range(1,9):
    go('aulas/aula-%02d.html'%i);fit()
    assert p.locator('h2').count()>=4

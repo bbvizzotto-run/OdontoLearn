@@ -1,0 +1,37 @@
+Ao final, você deverá rastrear o caminho de um pixel em uma rede, calcular a perda de sobreposição causada por um deslocamento e interpretar um artigo de segmentação do canal mandibular em TCFC.
+@cnn
+# Siga um número até o mapa de ativação
+Considere três linhas idênticas de intensidades 10, 10, 90. Use em cada linha do filtro os pesos −1, 0, 1, sem inverter o núcleo. Cada linha contribui com −10 + 0 + 90 = 80. A resposta total é 240. Uma região uniforme de valor 90 produziria zero. Se a borda fosse invertida, obteríamos −240. Após a ReLU essa última resposta desapareceria. Outro filtro pode aprender a orientação oposta. Em bibliotecas de redes essa operação sem inversão costuma receber o nome de convolução, embora matematicamente corresponda a correlação cruzada. [cnn]
+# Como nove pesos cobrem um exame inteiro?
+Aplicamos os mesmos pesos em posições diferentes. Em uma entrada de 64 × 64 com um canal, um filtro de 3 × 3 e passo um, sem preenchimento, cabe em 62 posições por eixo. O primeiro mapa tem 3.844 respostas calculadas com apenas nove pesos e um termo de ajuste. Com oito filtros a camada aprende 80 parâmetros e entrega oito mapas. O número de respostas e o de parâmetros crescem de formas diferentes.
+|Etapa ilustrativa|Dimensão de saída|Parâmetros treináveis
+|Entrada monocromática|64 × 64 × 1|0
+|Oito filtros 3 × 3 sem preenchimento|62 × 62 × 8|(3 × 3 × 1 + 1) × 8 = 80
+|Máximo em blocos 2 × 2, passo 2|31 × 31 × 8|0
+|Dezesseis filtros 3 × 3 sem preenchimento|29 × 29 × 16|(3 × 3 × 8 + 1) × 16 = 1.168
+?Que informação se perde quando guardamos apenas o máximo do bloco?|Os blocos [9, 0, 0, 0] e [0, 0, 0, 9] produzem ambos 9. O sinal forte sobrevive e a posição exata dentro do bloco desaparece. Isso importa quando a saída precisa localizar uma borda.
+@cnn,ni
+# Por que reduzir para depois ampliar?
+Duas camadas 3 × 3 de passo um, sem dilatação, dão à unidade da segunda camada um campo receptivo teórico de 5 × 5 na entrada. A primeira combina vizinhos imediatos. A segunda recebe três dessas vizinhanças sobrepostas por eixo. A redução de escala permite combinar contexto ainda mais amplo com menos posições. O custo aparece quando tentamos voltar ao limite exato. [cnn]
+Em uma U-Net, o caminho de codificação produz representações em escalas sucessivas. O decodificador recupera resolução espacial e incorpora mapas do codificador em escalas correspondentes por conexões de atalho. O mapa final pode combinar a informação de que uma faixa segue um trajeto longo com a posição de uma borda local. Uma ampliação isolada teria acesso apenas à representação reduzida.
+# Leia o método de Ni e colaboradores como um fluxo de trabalho
+O estudo de segmentação do canal mandibular em tomografia computadorizada de feixe cônico usou uma etapa de localização de região de interesse com U-Net 2D, segmentação global e refinamento com U-Net 3D. Uma análise tridimensional pode explorar cortes vizinhos. A restrição de campo reduz a região processada, porém exige conferir se toda a estrutura permaneceu disponível para o refinamento. [ni]
+|Conjunto do estudo|Volumes de TCFC|Pergunta
+|Treino|376|Com quais exemplos foram ajustados os pesos?
+|Validação|80|Onde se escolhe uma versão?
+|Teste interno|80|Como se comporta na origem inicial?
+|Teste externo|89|Como se comporta em três outros centros?
+A soma dos três primeiros grupos é 536. Os 89 externos são adicionais. Contar cada corte como se fosse uma nova pessoa inflaria o tamanho aparente da amostra. Ao ler o artigo, procure como se estabeleceu o contorno de referência e como a resolução física foi considerada. [ni]
+@seg,dental
+# Um pixel de erro tem sempre o mesmo efeito?
+Desenhe duas faixas retas de mesmo comprimento L e largura w. Desloque lateralmente a segunda em d pixels inteiros. A interseção tem área L × máximo(0, w − d). As áreas individuais continuam iguais. Ao cancelar L na expressão do Dice, obtemos a relação abaixo para esta geometria.
+= Dice = máximo(0, w − d) / w
+~
+?Uma faixa de dois pixels deslocada em um pixel tem Dice 0,50. E se a largura fosse dez?|O Dice subiria para 0,90 com o mesmo desvio lateral. Compare a distribuição de espessuras antes de concluir que um modelo localiza melhor determinada estrutura.
+# Complete a avaliação com distâncias
+A interseção sobre união, ou IoU, divide a área comum pela área coberta por pelo menos uma máscara. A distância média simétrica de superfície, ASSD, resume distâncias de uma superfície à outra nos dois sentidos. O HD95 usa o percentil 95 das distâncias de superfície conforme a implementação. Pode ocultar uma falha curta e importante. Registre espaçamento, convenção de cálculo e tratamento de máscaras vazias. [seg]
+No artigo de Ni, os valores de Dice foram 0,952 no teste interno e 0,960 no externo. Os de HD95 foram 0,325 e 0,288 mm, respectivamente. Esses pares descrevem dimensões distintas do desempenho. O número externo ligeiramente melhor não prova superioridade em outros serviços nem garante continuidade em cada trecho. [ni]
+!Inspecione a falha móvel do laboratório. Acrescente à tabela de sobreposição o número de componentes conectados e a localização da interrupção. Decida com um radiologista qual trecho exige análise separada e como registrar uma extremidade sem referência confiável.
++Quantos parâmetros têm oito filtros 3 × 3 de um canal com um termo de ajuste por filtro?|80|72|3.844|0|Cada filtro tem nove pesos e um termo adicional.
++Uma faixa de largura cinco se desloca um pixel lateralmente. Qual o Dice?|0,20|0,80|1,00|1|A interseção mantém quatro das cinco colunas ao longo de todo o comprimento.
++Uma máscara apresenta uma interrupção muito curta. Qual análise complementa o Dice?|Contar arquivos|Observar só a resolução da tela|Verificar continuidade e localização do erro|2|Uma interrupção local pode ter pouco efeito na área comum e ainda alterar a conectividade.

@@ -2,6 +2,8 @@
 
 Os endereços abrem os materiais no GitHub Pages. Copie o link de cada atividade para o Moodle.
 
+[Referências comentadas das oito aulas](https://bbvizzotto-run.github.io/OdontoLearn/referencias.html)
+
 ## 01 — Do raciocínio clínico à IA
 
 [Ficha da aula](https://bbvizzotto-run.github.io/OdontoLearn/#/aula/1) · [Aula completa](https://bbvizzotto-run.github.io/OdontoLearn/assistir.html?aula=1) · [Roteiro](https://bbvizzotto-run.github.io/OdontoLearn/assistir.html?aula=1&modo=roteiro)

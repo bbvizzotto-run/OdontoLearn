@@ -1,0 +1,41 @@
+Ao final, a equipe deverá entregar um protocolo que outra dupla consiga executar, explicar como medir o efeito da assistência sobre leitores e justificar quando interromper um piloto.
+@claim,who
+# Do pedido informal à especificação
+Recebemos a mensagem “vocês conseguem identificar casos difíceis?”. Antes de falar em arquitetura, peça ao solicitante que mostre duas decisões distintas que tomaria se recebesse a resposta. Se a resposta é “abrir o original antes de aceitar o recorte”, a tarefa pode ser detectar insuficiência de campo. Se é “estimar contato anatômico”, a referência muda. A primeira pergunta produz o exercício de integração abaixo.
+|Elemento|Exemplo preenchido para a oficina
+|Usuário e momento|Leitor que confere o recorte antes da anotação
+|Unidade|Um lado de uma panorâmica sintética
+|Entrada disponível|Recorte e orientação informada, sem acesso ao rótulo
+|Saída|Revisar campo ou prosseguir à leitura humana
+|Referência|Dois avaliadores aplicam a regra e registram divergências
+|Falha prioritária|Liberar um recorte que omite o trecho de interesse
+|Interrupção|Suspender o lote se a lateralidade se perder na conversão
+# Quem responde por cada decisão?
+A Radiologia descreve o trecho indispensável e fornece um exemplo de fronteira. A Computação reproduz a transformação e entrega coordenadas antes e depois. A equipe de avaliação define amostragem e desfechos antes de ver os resultados. A coordenação identifica responsáveis pelo acesso e pela comunicação de incidentes. O estudante que recebe o pacote verifica se consegue repetir o exemplo sem instruções verbais. [who] [claim]
+Um registro mínimo pode ter grupo_id como texto fictício estável, lado com valores D ou E, campo com valores completo, incompleto ou indeterminado, motivo exigido nos dois últimos estados e versao como identificador do manual. Uma célula vazia dispara uma pendência. Já o valor indeterminado preserva uma observação feita por alguém.
+@claim,lg
+# Faça uma revisão que deixe rastros
+Imagine a sequência de mensagens abaixo. Cada resposta precisa permitir uma ação verificável da outra área. Use uma planilha ou arquivo de texto versionado para as decisões e uma reunião curta para os desacordos que exigem interpretação.
+|Autoria|Registro de exemplo
+|Radiologia|S03 termina antes do marco inferior. Solicito revisão da origem.
+|Computação|Reproduzi a perda ao reduzir o campo. A regra de recorte v1 atingiu S03 e S06.
+|Radiologia|O derivado v2 de S03 inclui o marco. S06 ainda é indeterminado por baixa visibilidade.
+|Coordenação|Manter os dois derivados e repetir a revisão independente no lote afetado.
+?Por que conservar a versão anterior se sabemos que houve um erro?|Ela permite localizar quais resultados dependiam daquela transformação e reproduzir o defeito. No exercício, mantenha os artefatos fictícios. Em serviço, retenção e descarte de dados precisam seguir as regras aplicáveis e a autorização institucional.
+# Separe colaboração científica de transferência de dados
+O primeiro intercâmbio pode conter pergunta, dicionário, exemplos inventados, critérios, código de avaliação e resultados esperados para esses exemplos. Em uma segunda etapa, cada instituição pode executar uma avaliação local se estiver autorizada. Antes de trocar resultados, revise se combinações raras ou tabelas pequenas permitem identificação. A retirada de nomes não basta para garantir anonimização. Dados de saúde são sensíveis na LGPD. [lg]
+A ficha da oficina não é um termo de compartilhamento. Para qualquer proposta com dados reais, encaminhe finalidade, base legal aplicável, responsabilidades, minimização, ambiente de acesso, retenção e avaliação ética pertinente às instâncias competentes. O GitHub do curso recebe somente material didático público. [lg] [who]
+@clin,stard,trial
+# Três perguntas para três tipos de relato
+A CLAIM ajuda a reconstruir um experimento de IA em imagem. A STARD-AI orienta o relato de um estudo de acurácia diagnóstica com IA, incluindo o teste em avaliação e a referência. A DECIDE-AI orienta a descrição de avaliações clínicas iniciais de sistemas de apoio à decisão em uso real, incluindo interação humana e segurança. Nenhuma lista de relato constitui autorização para uso clínico. [claim] [stard] [clin]
+# A sugestão corrigiu ou induziu um erro?
+Retome o ensaio de Mertens da aula 1. O interesse em decisões de tratamento, além da detecção, motiva esta simulação independente. Considere cem decisões pareadas sobre casos fictícios com referência disponível. Separe as decisões inicialmente certas que passaram a erradas daquelas que fizeram o caminho inverso. [trial]
+~
+?Uma melhora líquida de quinze decisões em cem basta para prosseguir?|Ela pode combinar vinte correções com cinco erros novos. Inspecione a gravidade e a distribuição desses cinco, o tempo de leitura e as decisões que ficaram sem resposta. Uma falha sistemática em um grupo pode justificar interromper o piloto apesar da média.
+# Como desenhar a próxima investigação
+Comparar uma leitura antes e outra logo depois da sugestão mistura efeito da IA, memória e segunda oportunidade. Para avaliar assistência, proponha casos e leitores distribuídos de modo balanceado entre condições, ordem sorteada e controle de memória quando houver repetição. Fixe o desfecho primário e planeje uma análise que considere a dependência entre leituras do mesmo caso e do mesmo profissional. Registre experiência prévia, treinamento, sugestões rejeitadas e tempo. [clin] [od]
+No exercício de monitoramento, o sensor muda na semana três. A fração de registros sem lateralidade passa de zero em cem para oito em cem. Aplique a regra de interrupção da ficha, identifique o último lote íntegro, encaminhe a revisão humana e documente transformação, versão e responsável. Para retomar, a equipe deve reproduzir a correção em exemplos conhecidos e numa série separada, com decisão registrada.
+!Apresentem a ficha v2 em quatro minutos. Outra dupla deve reproduzir S03, identificar uma inferência ainda proibida pelos dados e dizer quem interrompe o piloto. Entreguem também o registro da alteração, a análise das transições e uma pergunta ainda aberta à equipe parceira.
++Qual documento orienta o relato de uma avaliação clínica inicial do apoio em uso real?|DECIDE-AI|Manual de exportação JPEG|Tabela de classes|0|DECIDE-AI trata também da interação humana e da segurança nessa etapa.
++Houve vinte correções e cinco novos erros em cem pares. Qual é a variação líquida de acertos?|25 pontos percentuais|15 pontos percentuais|20 pontos percentuais|1|A diferença é vinte menos cinco em cem. Os cinco erros induzidos ainda exigem análise.
++Após a conversão, oito registros perderam a lateralidade. O protocolo exige interrupção. Como agir?|Preencher o lado mais frequente|Excluir as linhas e prosseguir|Suspender o lote, investigar e testar a correção|2|A equipe precisa rastrear derivados afetados e documentar a retomada.

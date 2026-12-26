@@ -2,35 +2,118 @@ from pathlib import Path
 import json
 base=Path(__file__).resolve().parent
 out=base.parent
-refs={
-'od':['Leitura assistida em radiologia odontológica · revisão sistemática, 2025','https://pubmed.ncbi.nlm.nih.gov/40263038/'],
-'who':['OMS · princípios éticos da IA em saúde, 2021','https://www.who.int/news/item/28-06-2021-who-issues-first-global-report-on-ai-in-health-and-six-guiding-principles-for-its-design-and-use'],
-'claim':['CLAIM 2024 · referência, anotação e separação de dados','https://pmc.ncbi.nlm.nih.gov/articles/PMC11304031/'],
-'dic':['DICOM PS3.15 · perfis de confidencialidade, anexo E','https://dicom.nema.org/Medical/dicom/2026c/output/html/part15.html'],
-'lg':['LGPD · Lei 13.709/2018, texto compilado','https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm'],
-'win':['DICOM PS3.3 · janela e transformação de intensidades','https://dicom.nema.org/medical/dicom/2024e/output/chtml/part03/sect_C.11.2.html'],
-'jpeg':['Formatos digitais e diagnóstico em Odontologia · revisão de escopo','https://pmc.ncbi.nlm.nih.gov/articles/PMC11441824/'],
-'dental':['DentalCOMS · medidas de resultado na visão computacional odontológica','https://pubmed.ncbi.nlm.nih.gov/39182639/'],
-'ml':['Google ML Crash Course · generalização e sobreajuste','https://developers.google.com/machine-learning/crash-course/overfitting?hl=pt-BR'],
-'cnn':['Google · redes neurais convolucionais e classificação de imagens','https://developers.google.com/machine-learning/practica/image-classification/convolutional-neural-networks?hl=pt-BR'],
-'met':['Google ML Crash Course · métricas de classificação','https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=pt-BR'],
-'clin':['DECIDE-AI · avaliação inicial, segurança e fatores humanos','https://www.bmj.com/content/377/bmj-2022-070904']}
+import re
+from html import escape
+
+# Formato das fontes: chave | autoria | título | veículo | DOI ou URL | guia.
+refs={}
+for line in (base/'fontes.txt').read_text().splitlines():
+ k,author,title,journal,doi,note=line.split('|')
+ assert k not in refs
+ url=doi if doi.startswith('https:') else 'https://doi.org/'+doi
+ label='Consultar documento' if url==doi else 'DOI '+doi
+ refs[k]=(author,title,journal,url,label,note)
+def entry(k):
+ author,title,journal,url,label,note=map(escape,refs[k])
+ return f'<li><strong>{author}</strong> · {title}. <i>{journal}</i>. <a href="{url}" target="_blank" rel="noopener">{label} ↗</a><p>{note}</p></li>'
+def plain(k):
+ author,title,journal,url,label,note=refs[k]
+ return f'{author} · {title}. {journal}. {url} — {note}'
+
+demos=[
+ 'Parta de 10% e pergunte quantas das fichas com D têm H. Passe para 50%. Destaquem o que permaneceu constante e por que a resposta mudou de 30,8% para 80%.',
+ 'Sorteiem dois recortes e depois quatro, mantendo 80% no treino. A probabilidade de misturar uma pessoa sobe de 32% para 58,88%. Peça uma alternativa que elimine essa mistura.',
+ 'Fixem o centro em 108. Comparem larguras 256 e 32, depois desloquem o centro para 180. Os tons podem desaparecer mesmo que os dados de entrada sejam idênticos.',
+ 'Peçam uma previsão do acordo bruto e do kappa em cada cenário. Comparem os pares positivos antes de comentar o sinal do coeficiente.',
+ 'Com referência positiva, alternem entre 0,99 e 0,01. Invertam a referência. Peçam uma explicação sobre o peso de um rótulo trocado.',
+ 'Comparem faixas de dois e dez pixels com o mesmo deslocamento de um pixel. O que precisaríamos conhecer para expressar o erro em milímetros?',
+ 'Testem os pesos um, nove e quinze. Em qual cenário a equipe ainda tem capacidade para revisar os alertas? Quem definiu a penalidade?',
+ 'Mantenham o total de acertos finais em 85. Comparem vinte correções e cinco erros novos com quinze correções e nenhum erro novo. Peçam o registro dos casos que pioraram.'
+]
 oficinas=(base/'oficinas.txt').read_text().strip().split('\n%%\n')
-guia='# Guia de aplicação das oficinas\n\nUse as respostas como apoio à discussão após a tentativa independente. Os dados são sintéticos.\n\n'
-data={}
+guia='# Guia de aplicação das oficinas\n\nUse as respostas como apoio à discussão após a tentativa independente. Os exercícios usam dados sintéticos. Os resultados de pesquisas estão identificados nos capítulos e nos roteiros.\n\n'
+data={}; sources={}; search={}
 for n,block in enumerate((base/'aulas.txt').read_text().strip().split('\n%%\n'),1):
- a=block.splitlines(); assert len(a)==21,(n,len(a))
- a[-1]=[refs[k] for k in a[-1].split(',')]
- a+=oficinas[n-1].splitlines()
+ a=block.splitlines()+[None]+oficinas[n-1].splitlines()
  assert len(a)==25
- guia+=f'## {n:02} — {a[0]}\n\n'+a[21]+'\n\n'+a[22]+'\n\n**Divisão de responsabilidades**\n\n'+a[23]+'\n\n**Resultado para discussão**\n\n'+a[24]+'\n\n'
- data[n]=a
- script=f'# Aula {n:02} — {a[0]}\n\nRoteiro de leitura e mediação para 120 minutos. Leia as falas em voz alta e use os intervalos para discussão e prática. Os trechos entre colchetes são orientações para quem conduz.\n\n'
- for tm,t in [('00–15 min',a[17]+'\n\n'+a[3]+'\n\n'+a[1]+'\n\n[Ouça duas respostas e registre as diferenças.]'),('15–40 min','\n\n'.join(a[4:13])),('40–80 min',a[13]+'\n\n[Peça uma previsão, demonstre e deixe as duplas repetirem.]\n\n'+a[18]+'\n\n'+a[22]),('80–110 min', a[21]+'\n\n'+a[23]+'\n\n[Resultado esperado] '+a[24]+'\n\n[Discuta em grupo. Leia as alternativas antes de revelar a explicação.]\n\n'+'\n\n'.join(q.split('|')[0]+'\n\n'+' / '.join(q.split('|')[1:4])+'\n\n[Gabarito] '+q.split('|')[1+int(q.split('|')[4])]+'. '+q.split('|')[5] for q in a[15:17])),('110–120 min',a[19]+'\n\n[Oriente a tarefa de 30 minutos.]\n\n'+a[14])]:
-  script+='## '+tm+'\n\n'+t+'\n\n'
+ lines=(base/'estudo'/f'{n:02}.txt').read_text().strip().splitlines()
+ goal=lines.pop(0)
+ quiz=a[15:17]+[s[1:] for s in lines if s.startswith('+')]
+ assert len(quiz)==5 and all(len(q.split('|'))==6 and q.split('|')[4] in ['0','1','2'] for q in quiz)
+ used=[]; chapters=[]; spoken=[]; table=[]; talk=[]
+ def cite(m):
+  k=m.group(1)
+  if k not in used: used.append(k)
+  author,title,_,url,_,_=map(escape,refs[k])
+  return f'<a class="cite" title="{title}" href="{url}" target="_blank" rel="noopener">[{author}]</a>'
+ def cited(s):return re.sub(r'\[([a-z]+)\]',cite,escape(s))
+ def row(s,tag):
+  return '<tr>'+''.join(f'<{tag}>{cited(cell)}</{tag}>' for cell in s)+'</tr>'
+ def flush():
+  if not table:return
+  assert all(len(r)==len(table[0]) for r in table),table
+  chapters[-1]+='<div class="datawrap" tabindex="0" role="region" aria-label="Tabela de estudo"><table><thead>'+row(table[0],'th')+'</thead><tbody>'+''.join(row(r,'td') for r in table[1:])+'</tbody></table></div>'
+  spoken.extend(' · '.join(r) for r in table)
+  table.clear()
+ for s in lines:
+  op=s[0]; t=s[1:].strip()
+  if op!='|':flush()
+  if op=='@':
+   j=4+3*len(chapters)
+   tags=' '.join('['+k+']' for k in t.split(','))
+   chapters.append('<p>'+cited(a[j+1])+'</p><p>'+cited(a[j+2]+' '+tags)+'</p>')
+   spoken.extend([a[j],a[j+1],a[j+2]])
+  elif op=='|': table.append(t.split('|'))
+  elif op=='~':
+   chapters[-1]+='<section id="sim" aria-label="Experimento interativo"></section>'
+   spoken.append('[Demonstração] '+demos[n-1])
+  elif op=='?':
+   ask,answer=t.split('|')
+   chapters[-1]+=f'<details class="reflect"><summary>{cited(ask)}</summary><p>{cited(answer)}</p></details>'
+   spoken.extend(['[Aguarde as hipóteses da turma] '+ask,'[Após a tentativa] '+answer])
+  elif op=='!':talk.append(t)
+  elif op=='+':continue
+  elif op=='#':
+   chapters[-1]+='<h3>'+cited(t)+'</h3>'
+   spoken.append(t)
+  elif op=='=':
+   chapters[-1]+='<p class="formula">'+cited(t)+'</p>'
+   spoken.append(t)
+  else:
+   chapters[-1]+='<p>'+cited(s)+'</p>'
+   spoken.append(s)
+ assert len(chapters)==3 and len(talk)>=1 and lines.count('~')==1
+ sources[n]=used
+ a[20]=[entry(k) for k in used]
+ refs_text=[plain(k) for k in used]
+ speech=[re.sub(r'\[([a-z]+)\]',lambda m:'('+refs[m.group(1)][0]+')',s) for s in spoken]
+ answers=[]
+ for i,q in enumerate(quiz,1):
+  t,x,y,z,k,f=q.split('|')
+  answers.extend([f'{i}. {t}', ' / '.join([x,y,z]),'[Gabarito] '+[x,y,z][int(k)]+'. '+f])
+ plan=[
+ ['00–15 min · Problema de abertura',a[17],a[3],a[1],goal,'[Ouça duas respostas e peça que identifiquem uma observação e uma inferência.]'],
+ ['15–55 min · Leitura guiada e cálculos','[Apresente os três capítulos em sequência. Reserve os últimos minutos de cada parte para a previsão da dupla e a conferência do exemplo.]',*speech],
+ ['55–85 min · Laboratório',a[13],'[Registre uma previsão antes de mexer nos controles. Mude um fator por vez e guarde o registro.]',a[18],a[22]],
+ ['85–110 min · Discussão e avaliação',a[21],a[23],*talk,'[Resultado esperado da oficina] '+a[24],'[Faça a votação antes de comentar cada resposta.]',*answers],
+ ['110–120 min · Fechamento',a[19],'[Oriente a entrega de 30 minutos.]',a[14]],
+ ['Referências comentadas',*refs_text]]
+ script=f'# Aula {n:02} — {a[0]}\n\nRoteiro para 120 minutos. As instruções entre colchetes orientam a mediação. A tarefa individual ocupa outros 30 minutos.\n\n'
+ for tm,*parts in plan:script+='## '+tm+'\n\n'+'\n\n'.join(parts)+'\n\n'
  (out/'roteiros'/f'aula-{n:02}.md').write_text(script)
+ guia+=f'## {n:02} — {a[0]}\n\n'+'\n\n'.join([goal,demos[n-1],a[21],a[22],'**Divisão de responsabilidades**',a[23],*talk,'**Resultado para discussão**',a[24],f'[Roteiro com leitura, gabarito e referências](aula-{n:02}.md)'])+'\n\n'
+ search[n]=' '.join([s for s in lines if s.startswith('#')]+[refs[k][0]+' '+refs[k][1] for k in used])
+ data[n]=a+[chapters,plan,quiz,goal,talk]
+assert set(refs)==set().union(*sources.values())
 (out/'roteiros'/'Guia_de_aplicacao.md').write_text(guia)
-tpl=(base/'modelo.html').read_text().replace('/*LABS*/',(base/'labs.js').read_text())
+tpl=(base/'modelo.html').read_text().replace('/*LABS*/',(base/'labs.js').read_text()+'\n'+(base/'simuladores.js').read_text()).replace('/*ESTUDO*/',(base/'estudo.css').read_text())
+page=tpl.split('</head>')[0].replace('OdontoLearn • IA em radiologia odontológica','Referências • OdontoLearn')
+page+='</head><body><main><article><a href="index.html">← OdontoLearn</a><h1>Referências comentadas</h1>'
+page+=f'<p>{len(refs)} fontes distribuídas pelas oito aulas. As leituras compartilhadas aparecem em cada aula pertinente. Os links de consulta abrem o documento ou a página do editor.</p><nav>'
+page+=''.join(f'<a href="#a{n}">Aula {n:02}</a>' for n in data)+'</nav>'
+for n,a in data.items():
+ page+=f'<section class="paper bib" id="a{n}"><span class="eyebrow">Aula {n:02}</span><h2>{a[0]}</h2><a href="assistir.html?aula={n}">Estudar a aula →</a><ul class="refs">'+''.join(a[20])+'</ul></section>'
+(out/'referencias.html').write_text(page+'</article></main></body></html>')
 for n in range(9):
  subset={n:data[n]} if n else data
  html=tpl.replace('/*DADOS*/',json.dumps(subset,ensure_ascii=False)).replace('/*AVULSA*/',str(n))
@@ -47,7 +130,7 @@ for n,a in data.items():
  caps.extend({'id':str(i+1),'nome':a[j]} for i,j in enumerate([4,7,10]))
  caps.extend([{'id':ids[n-1],'nome':a[2],'lab':{'titulo':a[2],'resumo':a[13]}},
               {'id':'atividade','nome':'Atividade orientada'}])
- catalogo['aulas'].append({'n':n,'titulo':a[0],'resumo':a[1],'termos':' '.join(a[3:15]),'capitulos':caps})
+ catalogo['aulas'].append({'n':n,'titulo':a[0],'resumo':a[1],'termos':' '.join(a[3:15]+[search[n]]),'capitulos':caps})
 (out/'dados').mkdir(exist_ok=True)
 (out/'dados'/'catalogo.js').write_text('window.CATALOGO = '+json.dumps(catalogo,ensure_ascii=False,indent=2)+';\n')
 
